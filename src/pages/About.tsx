@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { pageTitle } from '../site/useSite'
 const heroPhoto = '/projects/green-workforce-pathways/hero.png'
 
 const VALUES = [
@@ -30,7 +31,7 @@ const VALUES = [
 
 export default function About() {
   useEffect(() => {
-    document.title = 'About · Confluence Colorado'
+    document.title = pageTitle('About')
   }, [])
   const [valuesRef, valuesInView] = useInView<HTMLDivElement>({ threshold: 0.05 })
   const [tocRef, tocInView] = useInView<HTMLDivElement>({ threshold: 0.05 })

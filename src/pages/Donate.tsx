@@ -22,6 +22,7 @@ import ProgramContext from '../components/donate/ProgramContext'
 import MajorGiftNote from '../components/donate/MajorGiftNote'
 import FundLockup from '../components/donate/FundLockup'
 import GiftReward from '../components/donate/GiftReward'
+import { pageTitle } from '../site/useSite'
 
 function formatUSD(n: number): string {
   return Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
@@ -49,8 +50,8 @@ export default function Donate({ fund }: Props) {
 
   useEffect(() => {
     document.title = fund
-      ? `Donate to ${fund.title} · Confluence Colorado`
-      : 'Donate · Confluence Colorado'
+      ? pageTitle(`Donate to ${fund.title}`)
+      : pageTitle('Donate')
   }, [fund])
 
   // A fund can lead with monthly and offer its own (smaller) preset ladder.

@@ -4,6 +4,7 @@ import { CCBug } from './Logo'
 import UtilityBar from './UtilityBar'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { FUNDS } from '../lib/donate'
+import { useSite } from '../site/useSite'
 
 interface NavChild {
   label: string
@@ -32,6 +33,7 @@ const NAV_LINKS: NavItem[] = [
 ]
 
 export default function Nav() {
+  const site = useSite()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
@@ -85,7 +87,7 @@ export default function Nav() {
           aria-label="Main navigation"
         >
           {/* Logo — oversized bug mark + bold wordmark in HTML (readable at all sizes) */}
-          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Confluence Colorado — home">
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={`${site.name} — home`}>
             <CCBug variant="dark" className="h-12 w-12 md:h-14 md:w-14 shrink-0" />
             <div className="leading-none" translate="no">
               <div className="font-display font-bold uppercase text-white tracking-wide"
@@ -94,7 +96,7 @@ export default function Nav() {
               </div>
               <div className="font-display font-semibold uppercase text-cc-sky tracking-widest"
                 style={{ fontSize: 'clamp(0.7rem, 1.3vw, 0.9rem)', letterSpacing: '0.2em' }}>
-                Colorado
+                {site.lockupWord}
               </div>
             </div>
           </Link>
@@ -239,7 +241,7 @@ export default function Nav() {
 
         {/* Menu header */}
         <div className="relative z-10 flex items-center justify-between p-6">
-          <Link to="/" aria-label="Confluence Colorado — home">
+          <Link to="/" aria-label={`${site.name} — home`}>
             <CCBug variant="dark" className="h-10 w-10" />
           </Link>
           <button

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { CCBug } from './Logo'
 
 import { programs as activePrograms } from '../data/programs'
+import { useSite } from '../site/useSite'
 
 const projectLinks = [
   { label: 'All Projects', href: '/projects' },
@@ -20,6 +21,7 @@ const orgLinks = [
 ]
 
 export default function Footer() {
+  const site = useSite()
   return (
     <footer className="bg-cc-sand text-cc-navy" aria-label="Site footer">
       {/* Main footer content */}
@@ -31,7 +33,7 @@ export default function Footer() {
             <Link
               to="/"
               className="flex items-center gap-2 mb-5"
-              aria-label="Confluence Colorado — home"
+              aria-label={`${site.name} — home`}
             >
               <CCBug variant="light" className="h-14 w-14 shrink-0" />
               <div className="leading-none" translate="no">
@@ -45,7 +47,7 @@ export default function Footer() {
                   className="font-display font-semibold uppercase text-cc-sky tracking-widest"
                   style={{ fontSize: 'clamp(0.7rem, 1.3vw, 0.9rem)', letterSpacing: '0.2em' }}
                 >
-                  Colorado
+                  {site.lockupWord}
                 </div>
               </div>
             </Link>
@@ -108,8 +110,8 @@ export default function Footer() {
                 </a>
               </p>
               <p>
-                <a href="mailto:shane@confluenceco.org" className="hover:text-cc-navy transition-colors">
-                  shane@confluenceco.org
+                <a href={`mailto:${site.contactEmail}`} className="hover:text-cc-navy transition-colors">
+                  {site.contactEmail}
                 </a>
               </p>
             </address>
@@ -133,7 +135,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Confluence Colorado on ${social.label}`}
+                  aria-label={`${site.name} on ${social.label}`}
                   className="w-9 h-9 flex items-center justify-center text-cc-navy/80 hover:text-cc-sky-ink transition-colors"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

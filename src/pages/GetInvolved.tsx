@@ -12,8 +12,11 @@ import {
   ArrowRight,
 } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
+import { CURRENT_SITE, pageTitle } from '../site/useSite'
 
-const EMAIL = 'shane@confluenceco.org'
+const EMAIL = CURRENT_SITE.contactEmail
+const SITE_NAME = CURRENT_SITE.name
+const HI = `Hi ${CURRENT_SITE.contactName},`
 
 function mailto(subject: string, body: string): string {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -35,8 +38,8 @@ const AUDIENCES: Audience[] = [
     blurb:
       'Schools, agencies, land managers, and community groups — let’s build youth-powered stewardship projects together.',
     cta: 'Start a partnership',
-    subject: 'Partnership inquiry — Confluence Colorado',
-    body: 'Hi Shane,\n\nI’m reaching out on behalf of [organization]. We’re interested in partnering with Confluence Colorado on [project / idea].\n\nA bit about us:\n\nThanks!',
+    subject: `Partnership inquiry — ${SITE_NAME}`,
+    body: `${HI}\n\nI’m reaching out on behalf of [organization]. We’re interested in partnering with ${SITE_NAME} on [project / idea].\n\nA bit about us:\n\nThanks!`,
   },
   {
     icon: HandHeart,
@@ -44,8 +47,8 @@ const AUDIENCES: Audience[] = [
     blurb:
       'Invest in paid youth employment, watershed restoration, and community parks across Denver. We’d love to share our impact goals.',
     cta: 'Talk about funding',
-    subject: 'Funding & sponsorship — Confluence Colorado',
-    body: 'Hi Shane,\n\nI’m interested in learning more about funding or sponsoring Confluence Colorado’s work. Could we set up a time to talk?\n\nAreas of interest:\n\nThank you!',
+    subject: `Funding & sponsorship — ${SITE_NAME}`,
+    body: `${HI}\n\nI’m interested in learning more about funding or sponsoring ${SITE_NAME}’s work. Could we set up a time to talk?\n\nAreas of interest:\n\nThank you!`,
   },
   {
     icon: Briefcase,
@@ -53,8 +56,8 @@ const AUDIENCES: Audience[] = [
     blurb:
       'Ages 14–24: get paid to restore rivers, grow food, and lead in your community. Tell us what you’re into.',
     cta: 'Ask about jobs',
-    subject: 'Youth employment — Confluence Colorado',
-    body: 'Hi Shane,\n\nMy name is [name] and I’m [age]. I’m interested in paid youth opportunities with Confluence Colorado.\n\nWhat I’m interested in (rivers, farming, parks, etc.):\n\nThanks!',
+    subject: `Youth employment — ${SITE_NAME}`,
+    body: `${HI}\n\nMy name is [name] and I’m [age]. I’m interested in paid youth opportunities with ${SITE_NAME}.\n\nWhat I’m interested in (rivers, farming, parks, etc.):\n\nThanks!`,
   },
   {
     icon: UsersThree,
@@ -62,8 +65,8 @@ const AUDIENCES: Audience[] = [
     blurb:
       'Join a planting day, a river cleanup, or a steering committee. Lend your time and your hands.',
     cta: 'Volunteer with us',
-    subject: 'Volunteering — Confluence Colorado',
-    body: 'Hi Shane,\n\nI’d like to volunteer with Confluence Colorado. Here’s a little about me and the kind of work I’d like to help with:\n\nThanks!',
+    subject: `Volunteering — ${SITE_NAME}`,
+    body: `${HI}\n\nI’d like to volunteer with ${SITE_NAME}. Here’s a little about me and the kind of work I’d like to help with:\n\nThanks!`,
   },
   {
     icon: ChatCircleText,
@@ -71,8 +74,8 @@ const AUDIENCES: Audience[] = [
     blurb:
       'Media, a venue, an idea, a question — whatever brings you here, we’d love to hear from you.',
     cta: 'Get in touch',
-    subject: 'Hello from your website — Confluence Colorado',
-    body: 'Hi Shane,\n\n',
+    subject: `Hello from your website — ${SITE_NAME}`,
+    body: `${HI}\n\n`,
   },
 ]
 
@@ -105,7 +108,7 @@ function AudienceCard({ audience }: { audience: Audience }) {
 
 export default function GetInvolved() {
   useEffect(() => {
-    document.title = 'Get involved · Confluence Colorado'
+    document.title = pageTitle('Get involved')
   }, [])
 
   return (
