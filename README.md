@@ -58,6 +58,25 @@ follow the filter. A project from the other site returns "Project not found".
 Program areas (`areas.yaml`) are shared. When a site has no projects,
 `/projects` shows a "programs launching soon" panel instead of an empty grid.
 
+**Routing on the edge.**
+- `scripts/prerender-og.mjs` writes California copies of every public route under
+  `dist/_sites/ca/`, with the California title, OG/Twitter tags, canonical,
+  favicon and Plausible domain. Colorado's output at the dist root is unchanged.
+- [`middleware.ts`](middleware.ts) (Vercel Routing Middleware) rewrites
+  California-host page requests to `/_sites/ca/…`, and 308s `/admin*` and `/login`
+  to www.confluenceco.org.
+- `vercel.json` falls back to `/_sites/ca/index.html` for California paths that
+  have no prerendered file.
+- Site hosts, origins and OG images live in `src/site/sites.json`, which is shared
+  by the app, the prerender script and the middleware.
+
+To check California routing on a Vercel preview URL before the domain is
+attached, send the preview-only override header:
+
+```bash
+curl -s -H "x-confluence-site: ca" https://<preview>.vercel.app/donate | grep og:url
+```
+
 To preview California locally:
 
 ```bash

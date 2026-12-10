@@ -24,6 +24,7 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/_sites/ca/(.*)", "destination": "/_sites/ca/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "crons": [
