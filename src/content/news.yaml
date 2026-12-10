@@ -1,3 +1,16 @@
+- id: water-water-everywhere-2026
+  date: "2026-08-19"
+  title: "Water water everywhere"
+  body: |
+    **Water water everywhere** from a few days ago. Praying for water.
+  image: /news/water-water-everywhere-2026.jpg
+  imageAlt: "A rainbow arcs over a city bridge above a swollen, muddy river rushing past green trees and a flooded riverside path"
+  link:
+    label: View on Facebook
+    href: "https://www.facebook.com/reel/1076146488201872/"
+  tags:
+    - watershed-restoration
+
 - id: kgnu-metro-program-interview-2026
   date: "2026-08-16"
   title: "Talking Wright Adventures and Confluence Colorado on KGNU"
