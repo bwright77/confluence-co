@@ -7,23 +7,27 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Brand tokens resolve to CSS variables (RGB channels) defined per site in
+        // src/index.css, so one build can theme Colorado and California. The
+        // `<alpha-value>` slot keeps opacity modifiers (bg-cc-orange/10) working.
+        // Hex values are in index.css.
         // Primary brand colors — from the Confluence Colorado logo
-        'cc-navy':  '#004667', // Deep Teal — nav, footer, headings
-        'cc-sky':   '#009dd6', // River Blue — large display/decorative + brand accents
-        'cc-orange':'#b44b00', // Burnt Copper — donate button, highlights
+        'cc-navy':  'rgb(var(--cc-navy) / <alpha-value>)', // Deep Teal — nav, footer, headings
+        'cc-sky':   'rgb(var(--cc-sky) / <alpha-value>)', // River Blue — large display/decorative + brand accents
+        'cc-orange':'rgb(var(--cc-orange) / <alpha-value>)', // Burnt Copper — donate button, highlights
         // Accessible River Blue shades for small text (cc-sky is too mid-tone to meet
         // AA at body sizes against either white or navy).
-        'cc-sky-ink':    '#006d94', // sky text on light backgrounds (AA ≥ 4.5:1)
-        'cc-sky-bright': '#5cc3ea', // sky text on navy/dark backgrounds (AA ≥ 4.5:1)
+        'cc-sky-ink':    'rgb(var(--cc-sky-ink) / <alpha-value>)', // sky text on light backgrounds (AA ≥ 4.5:1)
+        'cc-sky-bright': 'rgb(var(--cc-sky-bright) / <alpha-value>)', // sky text on navy/dark backgrounds (AA ≥ 4.5:1)
         // Complementary palette — Colorado landscape
-        'cc-sage':  '#6B8F71', // Sage — nature/growth accents (large/decorative)
-        'cc-sage-ink': '#4a6b51', // sage text on light backgrounds (AA ≥ 4.5:1)
-        'cc-clay':  '#7a4a28', // Clay — earthy brown (Public Health/urban-ag area); AA both ways on light
-        'cc-sand':  '#F5E6D3', // Sandstone — card backgrounds, warm neutral
-        'cc-slate': '#2C3E50', // Slate — dark sections, footer
-        'cc-warm':  '#F8F4F0', // Warm Gray — alternate section backgrounds
-        'cc-dark':  '#1A1A2E', // Dark — high-contrast text
-        'cc-stone': '#5b626e', // Mid Gray — secondary text, captions (AA on white/warm/sand)
+        'cc-sage':  'rgb(var(--cc-sage) / <alpha-value>)', // Sage — nature/growth accents (large/decorative)
+        'cc-sage-ink': 'rgb(var(--cc-sage-ink) / <alpha-value>)', // sage text on light backgrounds (AA ≥ 4.5:1)
+        'cc-clay':  'rgb(var(--cc-clay) / <alpha-value>)', // Clay — earthy brown (Public Health/urban-ag area); AA both ways on light
+        'cc-sand':  'rgb(var(--cc-sand) / <alpha-value>)', // Sandstone — card backgrounds, warm neutral
+        'cc-slate': 'rgb(var(--cc-slate) / <alpha-value>)', // Slate — dark sections, footer
+        'cc-warm':  'rgb(var(--cc-warm) / <alpha-value>)', // Warm Gray — alternate section backgrounds
+        'cc-dark':  'rgb(var(--cc-dark) / <alpha-value>)', // Dark — high-contrast text
+        'cc-stone': 'rgb(var(--cc-stone) / <alpha-value>)', // Mid Gray — secondary text, captions (AA on white/warm/sand)
 
         // OMP admin aliases — Wright Adventures' token names pointed at the
         // matching Confluence brand values, so admin components ported from WA

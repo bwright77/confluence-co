@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Pause, Play } from '@phosphor-icons/react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { brand } from '../lib/brand'
 
 interface Testimonial {
   quote: string
@@ -24,7 +25,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: 'Beverly Grant',
     title: "Mo' Betta Greens Marketplace",
     initials: 'BG',
-    accentColor: '#009dd6',
+    accentColor: brand('cc-sky'),
   },
   {
     quote:
@@ -32,7 +33,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: 'Braylen Aldridge',
     title: 'Community Member',
     initials: 'BA',
-    accentColor: '#b44b00',
+    accentColor: brand('cc-orange'),
   },
   {
     quote:

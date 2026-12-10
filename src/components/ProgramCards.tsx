@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { brand } from '../lib/brand'
 
 interface Program {
   slug: string
@@ -29,8 +30,8 @@ const PROGRAMS: Program[] = [
     href: '/program-areas/youth-pathways',
     title: 'Pathways',
     tagline: 'Youth/Leadership Development and Workforce Advancement',
-    color: '#b44b00',
-    accentColor: '#b44b00',
+    color: brand('cc-orange'),
+    accentColor: brand('cc-orange'),
     Icon: Handshake,
     image: '/projects/first-creek/group-portrait.jpg',
     imageAlt: 'Confluence Colorado youth crew on a log at Rocky Mountain Arsenal',
@@ -40,8 +41,8 @@ const PROGRAMS: Program[] = [
     href: '/program-areas/watershed-restoration',
     title: 'Watershed Restoration',
     tagline: 'South Platte River Environmental Restoration',
-    color: '#009dd6',
-    accentColor: '#009dd6',
+    color: brand('cc-sky'),
+    accentColor: brand('cc-sky'),
     Icon: Drop,
     image: '/projects/spray-council/spray-council.jpg',
     imageAlt: 'SPRAY Council members gathered on the South Platte riverbank for a field session',
@@ -51,8 +52,8 @@ const PROGRAMS: Program[] = [
     href: '/program-areas/civic-engagement',
     title: 'Community Engagement',
     tagline: 'Community-led decision-making, organizing, and place-based stewardship.',
-    color: '#2C3E50',
-    accentColor: '#2C3E50',
+    color: brand('cc-slate'),
+    accentColor: brand('cc-slate'),
     Icon: Scales,
     image: '/projects/lgcp/community-meeting-circle.jpg',
     imageAlt: 'Swansea residents seated in a wide circle at Lorraine Granado Community Park for a Steering Committee meeting',
@@ -62,8 +63,8 @@ const PROGRAMS: Program[] = [
     href: '/program-areas/natural-resource-conservation',
     title: 'Natural Resource Conservation',
     tagline: 'Environmental & Social Resilience',
-    color: '#6B8F71',
-    accentColor: '#6B8F71',
+    color: brand('cc-sage'),
+    accentColor: brand('cc-sage'),
     Icon: Leaf,
     image: '/projects/first-creek/bison-skyline.jpg',
     imageAlt: 'Bison herd grazing at Rocky Mountain Arsenal with the Denver skyline behind',
@@ -73,8 +74,8 @@ const PROGRAMS: Program[] = [
     href: '/program-areas/outdoor-recreation-stream',
     title: 'Outdoor Recreation',
     tagline: 'Building Relationships Through Nature & STREAM Learning',
-    color: '#004667',
-    accentColor: '#004667',
+    color: brand('cc-navy'),
+    accentColor: brand('cc-navy'),
     Icon: Mountains,
     image: '/projects/colorado-watershed-project/hero.jpg',
     imageAlt: 'Students in life jackets on a green raft during the Colorado Watershed Project',
@@ -84,8 +85,8 @@ const PROGRAMS: Program[] = [
     href: '/program-areas/public-health-urban-agriculture',
     title: 'Public Health',
     tagline: 'Urban Farming, Agriculture & Community Markets',
-    color: '#7a4a28',
-    accentColor: '#7a4a28',
+    color: brand('cc-clay'),
+    accentColor: brand('cc-clay'),
     Icon: Storefront,
     image: '/projects/mo-betta/greens-seeds.jpg',
     imageAlt: 'Fresh greens and seed packets from Mo Betta Green Marketplace',

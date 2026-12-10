@@ -5,6 +5,7 @@ import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useCountUp } from '../hooks/useCountUp'
 import heroPhoto from '../assets/field_tested_2.jpg'
+import { brand } from '../lib/brand'
 
 // TODO: Replace all placeholder values with real impact data from Shane.
 // These numbers represent aspirational targets for the organization.
@@ -44,43 +45,43 @@ function BigStat({ value, suffix, label, description, trigger, duration }: StatP
 const GOALS = [
   {
     area: 'Youth Employment',
-    color: '#004667',
-    accentColor: '#009dd6',
+    color: brand('cc-navy'),
+    accentColor: brand('cc-sky'),
     headline: '100 youth employed annually',
     body: 'We aim to employ 100 young people per year as paid crew members, field technicians, market workers, and program leaders — not volunteers, but workers earning real wages for real environmental work.',
   },
   {
     area: 'Watershed Restoration',
     color: '#1B3A52',
-    accentColor: '#009dd6',
+    accentColor: brand('cc-sky'),
     headline: '50 miles of river corridor restored',
     body: 'Along the South Platte and its tributaries, we envision 50 miles of riparian habitat restored through youth-led planting, invasive species removal, and water quality monitoring.',
   },
   {
     area: 'Urban Agriculture',
     color: '#4A3A0A',
-    accentColor: '#b44b00',
+    accentColor: brand('cc-orange'),
     headline: '5 community farms & markets',
     body: 'Expanding Mo\'Betta Greens\' model across Denver\'s underserved neighborhoods — five urban farms operating year-round, supplying fresh produce and nutrition education to communities that need it most.',
   },
   {
     area: 'Natural Resource Conservation',
     color: '#3D5E42',
-    accentColor: '#6B8F71',
+    accentColor: brand('cc-sage'),
     headline: '500 acres stewarded',
     body: 'From the Lorraine Granado Community Park to public lands across the Front Range, we\'re working toward 500 acres under active youth stewardship — connected, cared for, and loved.',
   },
   {
     area: 'Community Engagement',
-    color: '#2C3E50',
-    accentColor: '#009dd6',
+    color: brand('cc-slate'),
+    accentColor: brand('cc-sky'),
     headline: 'Youth at every table',
     body: 'A SPRAY Council seat at city planning meetings, park board decisions, and environmental policy conversations — ensuring the next generation of Denverites has a voice in the future of their city.',
   },
   {
     area: 'Outdoor Recreation',
     color: '#1B3A4B',
-    accentColor: '#009dd6',
+    accentColor: brand('cc-sky'),
     headline: '1,000 youth outdoors per year',
     body: 'Through STREAM learning, bike days, river floats, and wilderness experiences, we want every youth we serve to have at least one transformative outdoor experience that changes how they see the natural world.',
   },
@@ -247,8 +248,8 @@ export default function Impact() {
         {/* Decorative landscape shapes */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" className="absolute bottom-0 w-full h-full">
-            <path fill="#004667" opacity="0.5" d="M0,320 V200 Q200,160 400,180 Q600,200 800,170 Q1000,140 1200,165 Q1340,180 1440,160 V320 Z" />
-            <path fill="#009dd6" opacity="0.2" d="M0,320 V250 Q300,225 600,235 Q900,245 1200,230 Q1340,222 1440,225 V320 Z" />
+            <path className="fill-cc-navy" opacity="0.5" d="M0,320 V200 Q200,160 400,180 Q600,200 800,170 Q1000,140 1200,165 Q1340,180 1440,160 V320 Z" />
+            <path className="fill-cc-sky" opacity="0.2" d="M0,320 V250 Q300,225 600,235 Q900,245 1200,230 Q1340,222 1440,225 V320 Z" />
             <path fill="#3D5E42" opacity="0.4" d="M0,320 V278 Q200,260 400,268 Q600,276 800,262 Q1000,250 1200,260 Q1340,267 1440,264 V320 Z" />
           </svg>
         </div>

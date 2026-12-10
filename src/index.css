@@ -3,6 +3,26 @@
 @tailwind utilities;
 
 @layer base {
+  /* Brand tokens as RGB channels, consumed by tailwind.config.js as
+     rgb(var(--token) / <alpha-value>) and by inline styles as
+     rgb(var(--token)). Colorado values; other sites override under
+     [data-site="…"]. */
+  :root {
+    --cc-navy: 0 70 103;          /* #004667 Deep Teal */
+    --cc-sky: 0 157 214;          /* #009dd6 River Blue */
+    --cc-sky-ink: 0 109 148;      /* #006d94 */
+    --cc-sky-bright: 92 195 234;  /* #5cc3ea */
+    --cc-orange: 180 75 0;        /* #b44b00 Burnt Copper */
+    --cc-sage: 107 143 113;       /* #6B8F71 */
+    --cc-sage-ink: 74 107 81;     /* #4a6b51 */
+    --cc-clay: 122 74 40;         /* #7a4a28 */
+    --cc-sand: 245 230 211;       /* #F5E6D3 */
+    --cc-slate: 44 62 80;         /* #2C3E50 */
+    --cc-warm: 248 244 240;       /* #F8F4F0 */
+    --cc-dark: 26 26 46;          /* #1A1A2E */
+    --cc-stone: 91 98 110;        /* #5b626e */
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -17,7 +37,7 @@
 
   /* Focus styles — visible, on-brand */
   :focus-visible {
-    outline: 3px solid #009dd6;
+    outline: 3px solid rgb(var(--cc-sky));
     outline-offset: 3px;
   }
 }
