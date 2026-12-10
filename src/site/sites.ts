@@ -1,5 +1,8 @@
 import coHero from '../assets/field_tested.jpg'
 import caHero from '../assets/hero-ca-coast.jpg'
+// Host, origin and meta facts shared with the build script
+// (scripts/prerender-og.mjs) and the edge middleware (middleware.ts).
+import SITE_META from './sites.json'
 
 // One build serves both public sites; the request host picks which (see
 // useSite.ts). Everything behind the public pages (admin, donations, Stripe,
@@ -41,23 +44,18 @@ export interface SiteConfig {
 
 export const SITES: Record<SiteId, SiteConfig> = {
   co: {
+    ...SITE_META.co,
     id: 'co',
-    name: 'Confluence Colorado',
     lockupWord: 'Colorado',
-    canonicalOrigin: 'https://www.confluenceco.org',
-    hosts: ['confluenceco.org', 'www.confluenceco.org'],
     contactEmail: 'shane@confluenceco.org',
     contactName: 'Shane',
-    plausibleDomain: 'confluenceco.org',
-    ogImage: '/og-image.png',
-    favicon: '/favicon.svg',
     shareText:
       'I just supported Confluence Colorado — youth restoring rivers, growing food, and caring for parks across Denver.',
     home: {
       eyebrow: 'Denver, Colorado \u00a0·\u00a0 Est. 2022',
       subhead:
         "Connecting Denver's youth to land, water, and community through environmental stewardship and outdoor education.",
-      title: 'Confluence Colorado — The Confluence of People and Place',
+      title: SITE_META.co.homeTitle,
     },
     hero: {
       // field_tested.jpg — youth in the field, walking toward camera. Slight
@@ -83,17 +81,12 @@ export const SITES: Record<SiteId, SiteConfig> = {
   },
 
   ca: {
+    ...SITE_META.ca,
     id: 'ca',
-    name: 'Confluence California',
     lockupWord: 'California',
-    canonicalOrigin: 'https://www.confluence-ca.org',
-    // Never confluenceca.org (no hyphen): a third party owns it.
-    hosts: ['confluence-ca.org', 'www.confluence-ca.org'],
+    // Hosts are in sites.json. Never confluenceca.org (no hyphen): a third party owns it.
     contactEmail: 'matt@confluence-ca.org',
     contactName: 'Matt',
-    plausibleDomain: 'confluence-ca.org',
-    ogImage: '/og-image-ca.png',
-    favicon: '/favicon-ca.svg',
     defaultFund: 'confluence-california',
     legalLine:
       'Confluence California is a program of Confluence Colorado, a 501(c)(3) nonprofit (EIN 88-1757678).',
@@ -103,7 +96,7 @@ export const SITES: Record<SiteId, SiteConfig> = {
       eyebrow: null,
       subhead:
         "Connecting California's youth to land, water, and community through environmental stewardship and outdoor education.",
-      title: 'Confluence California — The Confluence of People and Place',
+      title: SITE_META.ca.homeTitle,
     },
     hero: {
       // Sunset over the coastal ridge and ocean. On mobile the photo is scaled

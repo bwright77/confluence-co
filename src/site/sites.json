@@ -1,0 +1,22 @@
+{
+  "co": {
+    "id": "co",
+    "name": "Confluence Colorado",
+    "canonicalOrigin": "https://www.confluenceco.org",
+    "hosts": ["confluenceco.org", "www.confluenceco.org"],
+    "plausibleDomain": "confluenceco.org",
+    "ogImage": "/og-image.png",
+    "favicon": "/favicon.svg",
+    "homeTitle": "Confluence Colorado — The Confluence of People and Place"
+  },
+  "ca": {
+    "id": "ca",
+    "name": "Confluence California",
+    "canonicalOrigin": "https://www.confluence-ca.org",
+    "hosts": ["confluence-ca.org", "www.confluence-ca.org"],
+    "plausibleDomain": "confluence-ca.org",
+    "ogImage": "/og-image-ca.png",
+    "favicon": "/favicon-ca.svg",
+    "homeTitle": "Confluence California — The Confluence of People and Place"
+  }
+}
