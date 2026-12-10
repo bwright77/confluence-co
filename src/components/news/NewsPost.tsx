@@ -5,6 +5,7 @@ import { areaBySlug } from '../../data/areas'
 import { areaColors } from '../programs/areaColors'
 import { CCBug } from '../Logo'
 import type { NewsPost as NewsPostType } from '../../data/news'
+import { useSite } from '../../site/useSite'
 
 interface NewsPostProps {
   post: NewsPostType
@@ -47,6 +48,7 @@ function formatAbsolute(iso: string): string {
 }
 
 export default function NewsPost({ post }: NewsPostProps) {
+  const site = useSite()
   return (
     <article className="rounded-lg border border-cc-stone/15 bg-white shadow-sm">
       {/* Header */}
@@ -55,7 +57,7 @@ export default function NewsPost({ post }: NewsPostProps) {
           <CCBug variant="dark" className="h-7 w-7" />
         </div>
         <div className="min-w-0">
-          <div className="font-display text-sm font-bold text-cc-navy">Confluence Colorado</div>
+          <div className="font-display text-sm font-bold text-cc-navy">{site.name}</div>
           <time
             dateTime={post.date}
             title={formatAbsolute(post.date)}

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { pageTitle } from '../site/useSite'
 
 const SHANE = {
   name: 'Shane Wright',
@@ -56,7 +57,7 @@ const BOARD: BoardMember[] = [
 
 export default function AboutTeam() {
   useEffect(() => {
-    document.title = 'Our team · Confluence Colorado'
+    document.title = pageTitle('Our team')
   }, [])
   const [boardRef, boardInView] = useInView<HTMLDivElement>({ threshold: 0.05 })
   const reduced = useReducedMotion()

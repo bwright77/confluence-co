@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Heart, FacebookLogo, XLogo, ArrowRight } from '@phosphor-icons/react'
 import { programBySlug } from '../data/programs'
 import { FUNDS } from '../lib/donate'
+import { CURRENT_SITE, pageTitle } from '../site/useSite'
 
 interface SessionSummary {
   amount_total: number | null
@@ -12,8 +13,8 @@ interface SessionSummary {
   fund: string | null
 }
 
-const SHARE_URL = 'https://confluenceco.org'
-const SHARE_TEXT = 'I just supported Confluence Colorado — youth restoring rivers, growing food, and caring for parks across Denver.'
+const SHARE_URL = CURRENT_SITE.canonicalOrigin
+const SHARE_TEXT = CURRENT_SITE.shareText
 
 // The gift was designated to at most one of a program or a fund; name whichever.
 function designationTitle(summary: SessionSummary | null): string | null {
@@ -30,7 +31,7 @@ export default function DonateThankYou() {
   const [summary, setSummary] = useState<SessionSummary | null>(null)
 
   useEffect(() => {
-    document.title = 'Thank you · Confluence Colorado'
+    document.title = pageTitle('Thank you')
   }, [])
 
   useEffect(() => {

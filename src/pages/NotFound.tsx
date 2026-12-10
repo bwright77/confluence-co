@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MagnifyingGlass, House, HandHeart, ArrowRight } from '@phosphor-icons/react'
 import { OPEN_SEARCH_EVENT } from '../components/UtilityBar'
+import { pageTitle } from '../site/useSite'
 
 const QUICK_LINKS = [
   { label: 'Our Projects', href: '/projects' },
@@ -12,7 +13,7 @@ const QUICK_LINKS = [
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = 'Page not found · Confluence Colorado'
+    document.title = pageTitle('Page not found')
   }, [])
 
   return (

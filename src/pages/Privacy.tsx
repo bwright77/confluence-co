@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { CURRENT_SITE, pageTitle } from '../site/useSite'
 
 const LAST_UPDATED = 'May 28, 2026'
-const EMAIL = 'shane@confluenceco.org'
+const EMAIL = CURRENT_SITE.contactEmail
 
 export default function Privacy() {
   useEffect(() => {
-    document.title = 'Privacy Policy · Confluence Colorado'
+    document.title = pageTitle('Privacy Policy')
   }, [])
 
   return (

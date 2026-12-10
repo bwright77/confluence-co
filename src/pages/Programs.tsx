@@ -8,6 +8,7 @@ import ProgramCard from '../components/programs/ProgramCard'
 import ProgramFilters, { type ProgramFilterState } from '../components/programs/ProgramFilters'
 import { areaColors } from '../components/programs/areaColors'
 import type { ProgramStatus } from '../data/types'
+import { pageTitle } from '../site/useSite'
 
 const VALID_STATUSES: (ProgramStatus | 'all')[] = ['all', 'active', 'completed']
 
@@ -47,7 +48,7 @@ export default function Programs() {
   const filters = useMemo(() => parseFilters(searchParams), [searchParams])
 
   useEffect(() => {
-    document.title = 'Projects · Confluence Colorado'
+    document.title = pageTitle('Projects')
   }, [])
 
   const filtered = useMemo(() => {

@@ -5,6 +5,7 @@ import ProgramHero from '../components/programs/ProgramHero'
 import ProgramMeta from '../components/programs/ProgramMeta'
 import ProgramBody from '../components/programs/ProgramBody'
 import RelatedPrograms from '../components/programs/RelatedPrograms'
+import { pageTitle } from '../site/useSite'
 
 export default function ProgramDetail() {
   const { slug } = useParams<{ slug: string }>()
@@ -12,10 +13,10 @@ export default function ProgramDetail() {
 
   useEffect(() => {
     if (!program) {
-      document.title = 'Project not found · Confluence Colorado'
+      document.title = pageTitle('Project not found')
       return
     }
-    const title = program.seo?.title ?? `${program.title} · Confluence Colorado`
+    const title = program.seo?.title ?? pageTitle(`${program.title}`)
     document.title = title
 
     const description =

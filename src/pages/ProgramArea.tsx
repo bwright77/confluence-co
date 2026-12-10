@@ -4,6 +4,7 @@ import { areaBySlug } from '../data/areas'
 import { programsByArea } from '../data/programs'
 import { areaColors } from '../components/programs/areaColors'
 import ProgramCard from '../components/programs/ProgramCard'
+import { pageTitle } from '../site/useSite'
 
 export default function ProgramArea() {
   const { slug } = useParams<{ slug: string }>()
@@ -11,10 +12,10 @@ export default function ProgramArea() {
 
   useEffect(() => {
     if (!area) {
-      document.title = 'Program area not found · Confluence Colorado'
+      document.title = pageTitle('Program area not found')
       return
     }
-    document.title = `${area.name} · Confluence Colorado`
+    document.title = pageTitle(`${area.name}`)
   }, [area])
 
   if (!area) {

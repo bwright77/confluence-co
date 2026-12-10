@@ -34,6 +34,21 @@ npm run dev
 
 App runs at `http://localhost:5173`.
 
+### Two sites, one app (Colorado + California)
+
+The same build serves **confluenceco.org** and **confluence-ca.org** (Confluence
+California, a program of Confluence Colorado). The request hostname picks the
+site config in [`src/site/sites.ts`](src/site/sites.ts): name, lockup word, contact
+email, hero photo and scrims, and home copy. Components read it with `useSite()`,
+and module-level code reads `CURRENT_SITE`. `main.tsx` sets `<html data-site="co|ca">`
+before the first render, and brand colors are CSS variables in `src/index.css`.
+
+To preview California locally:
+
+```bash
+VITE_SITE=ca npm run dev
+```
+
 ## Build & Deploy
 
 ```bash

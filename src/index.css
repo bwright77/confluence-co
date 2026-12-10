@@ -43,6 +43,22 @@
 }
 
 @layer components {
+  /* Bug mark color roles (components/Logo.tsx CCBug): the C is the bright
+     accent, the inner ring the CTA color, and the river flips between the
+     primary color and white on dark backgrounds. */
+  .cc-mark {
+    --mark-c: var(--cc-sky);
+    --mark-center: var(--cc-orange);
+    --mark-river: var(--cc-navy);
+  }
+  .cc-mark--dark {
+    --mark-river: 255 255 255;
+  }
+  /* California's Redwood ring is lifted on dark backgrounds to stay visible. */
+  [data-site="ca"] .cc-mark--dark {
+    --mark-center: 216 96 63; /* #D8603F */
+  }
+
   /* Skip to content — accessibility */
   .skip-link {
     @apply absolute -top-12 left-4 bg-cc-navy text-white font-display font-bold uppercase tracking-display

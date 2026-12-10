@@ -6,6 +6,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useCountUp } from '../hooks/useCountUp'
 import heroPhoto from '../assets/field_tested_2.jpg'
 import { brand } from '../lib/brand'
+import { pageTitle } from '../site/useSite'
 
 // TODO: Replace all placeholder values with real impact data from Shane.
 // These numbers represent aspirational targets for the organization.
@@ -89,7 +90,7 @@ const GOALS = [
 
 export default function Impact() {
   useEffect(() => {
-    document.title = 'Impact · Confluence Colorado'
+    document.title = pageTitle('Impact')
   }, [])
   const [statsRef, statsInView] = useInView<HTMLDivElement>({ threshold: 0.1 })
   const [goalsRef, goalsInView] = useInView<HTMLDivElement>({ threshold: 0.05 })

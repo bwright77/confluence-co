@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { newsPosts } from '../data/news'
 import NewsPost from '../components/news/NewsPost'
+import { pageTitle } from '../site/useSite'
 
 export default function News() {
   useEffect(() => {
-    document.title = 'News · Confluence Colorado'
+    document.title = pageTitle('News')
   }, [])
 
   return (
