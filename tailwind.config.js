@@ -15,6 +15,7 @@ export default {
         'cc-navy':  'rgb(var(--cc-navy) / <alpha-value>)', // Deep Teal — nav, footer, headings
         'cc-sky':   'rgb(var(--cc-sky) / <alpha-value>)', // River Blue — large display/decorative + brand accents
         'cc-orange':'rgb(var(--cc-orange) / <alpha-value>)', // Burnt Copper — donate button, highlights
+        'cc-orange-bright':'rgb(var(--cc-orange-bright) / <alpha-value>)', // CTA-color text on dark sections
         // Accessible River Blue shades for small text (cc-sky is too mid-tone to meet
         // AA at body sizes against either white or navy).
         'cc-sky-ink':    'rgb(var(--cc-sky-ink) / <alpha-value>)', // sky text on light backgrounds (AA ≥ 4.5:1)
@@ -27,6 +28,7 @@ export default {
         'cc-slate': 'rgb(var(--cc-slate) / <alpha-value>)', // Slate — dark sections, footer
         'cc-warm':  'rgb(var(--cc-warm) / <alpha-value>)', // Warm Gray — alternate section backgrounds
         'cc-dark':  'rgb(var(--cc-dark) / <alpha-value>)', // Dark — high-contrast text
+        'cc-night': 'rgb(var(--cc-night) / <alpha-value>)', // Dark section backgrounds
         'cc-stone': 'rgb(var(--cc-stone) / <alpha-value>)', // Mid Gray — secondary text, captions (AA on white/warm/sand)
 
         // OMP admin aliases — Wright Adventures' token names pointed at the

@@ -65,7 +65,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
       aria-hidden={open ? undefined : true}
     >
       <div
-        className="absolute inset-0 bg-cc-dark/70 backdrop-blur-sm"
+        className="absolute inset-0 bg-cc-night/70 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />

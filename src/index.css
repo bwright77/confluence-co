@@ -13,6 +13,7 @@
     --cc-sky-ink: 0 109 148;      /* #006d94 */
     --cc-sky-bright: 92 195 234;  /* #5cc3ea */
     --cc-orange: 180 75 0;        /* #b44b00 Burnt Copper */
+    --cc-orange-bright: 180 75 0; /* CTA-color text on dark; = cc-orange on Colorado */
     --cc-sage: 107 143 113;       /* #6B8F71 */
     --cc-sage-ink: 74 107 81;     /* #4a6b51 */
     --cc-clay: 122 74 40;         /* #7a4a28 */
@@ -20,7 +21,54 @@
     --cc-slate: 44 62 80;         /* #2C3E50 */
     --cc-warm: 248 244 240;       /* #F8F4F0 */
     --cc-dark: 26 26 46;          /* #1A1A2E */
+    --cc-night: 26 26 46;         /* dark section backgrounds; = cc-dark on Colorado */
+
+    /* Dusk scene (CTASection sky + silhouettes, About/Impact CTA hill). Not
+       Tailwind tokens: they paint one illustration, top to bottom. */
+    --dusk-1: 13 26 46;           /* #0D1A2E */
+    --dusk-2: 26 42 64;           /* #1A2A40 */
+    --dusk-3: 58 40 64;           /* #3A2840 */
+    --dusk-4: 106 56 48;          /* #6A3830 */
+    --dusk-5: 154 74 53;          /* #9A4A35 */
+    --dusk-6: 180 90 64;          /* #B45A40 */
+    --dusk-ridge: 42 26 48;       /* #2A1A30 */
+    --dusk-foothill: 26 18 32;    /* #1A1220 */
+    --dusk-trees: 10 12 14;       /* #0A0C0E */
+    --dusk-hill: 61 94 66;        /* #3D5E42 */
+    --dusk-meadow: 74 103 65;     /* #4A6741 mobile menu */
     --cc-stone: 91 98 110;        /* #5b626e */
+  }
+
+  /* Confluence California — "Coast" palette. Same roles as Colorado:
+     cc-sky stays a large-display/decorative accent only (2.2:1 on white);
+     text uses the -ink / -bright shades, all WCAG AA on their backgrounds.
+     Neutrals (clay, slate, dark, stone) are shared. */
+  [data-site="ca"] {
+    --cc-navy: 14 74 71;          /* #0E4A47 Cypress */
+    --cc-sky: 232 163 23;         /* #E8A317 Golden Poppy */
+    --cc-sky-ink: 138 90 0;       /* #8A5A00 Poppy Ink — 5.9:1 white, 4.7:1 sand */
+    --cc-sky-bright: 242 193 78;  /* #F2C14E Poppy Bright — 6.0:1 on Cypress */
+    --cc-orange: 166 58 34;       /* #A63A22 Redwood — white text 6.5:1 */
+    --cc-sage: 126 140 92;        /* #7E8C5C Chaparral */
+    --cc-sage-ink: 85 97 59;      /* #55613B Chaparral Ink — 6.7:1 white */
+    --cc-sand: 243 228 194;       /* #F3E4C2 Golden Hills */
+    --cc-warm: 245 243 238;       /* #F5F3EE Coastal Fog */
+    --cc-orange-bright: 216 96 63; /* #D8603F Redwood, lifted — 4.8:1 on Pacific Night */
+    --cc-night: 10 26 28;         /* #0A1A1C Pacific Night */
+
+    /* Coast dusk: Pacific night down to a poppy-gold horizon over the ocean
+       (the cc-sky "river" band reads as sunlit water). */
+    --dusk-1: 7 21 24;            /* #071518 */
+    --dusk-2: 14 42 48;           /* #0E2A30 */
+    --dusk-3: 36 54 60;           /* #24363C */
+    --dusk-4: 110 74 46;          /* #6E4A2E */
+    --dusk-5: 176 112 47;         /* #B0702F */
+    --dusk-6: 216 142 56;         /* #D88E38 */
+    --dusk-ridge: 26 38 40;       /* #1A2628 */
+    --dusk-foothill: 16 26 28;    /* #101A1C */
+    --dusk-trees: 6 11 12;        /* #060B0C */
+    --dusk-hill: 74 85 50;        /* #4A5532 Chaparral, deep */
+    --dusk-meadow: 85 97 59;      /* #55613B Chaparral Ink */
   }
 
   html {
@@ -56,7 +104,7 @@
   }
   /* California's Redwood ring is lifted on dark backgrounds to stay visible. */
   [data-site="ca"] .cc-mark--dark {
-    --mark-center: 216 96 63; /* #D8603F */
+    --mark-center: var(--cc-orange-bright);
   }
 
   /* Skip to content — accessibility */
