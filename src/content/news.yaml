@@ -1,3 +1,17 @@
+- id: river-sisters-congreso-south-platte-2026
+  date: "2026-10-21"
+  title: "Celebrating the South Platte River as a relative"
+  body: |
+    Please join us **November 14th** to celebrate the **South Platte River** as a relative.
+  image: /news/river-sisters-congreso-south-platte-2026.jpg
+  imageAlt: "Bilingual flyer for the River Sisters Colorado Congreso on November 14, 2026, at the Latino Cultural Arts Center in Denver, with an RSVP QR code."
+  link:
+    label: View on Facebook
+    href: "https://www.facebook.com/122225288168786439/posts/122218639988786439"
+  tags:
+    - civic-engagement
+    - watershed-restoration
+
 - id: south-platte-cleanup-northside-park-2026
   date: "2026-09-26"
   title: "Cleaning up the South Platte and celebrating Northside Park"
