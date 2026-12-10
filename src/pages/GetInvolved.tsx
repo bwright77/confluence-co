@@ -182,8 +182,8 @@ export default function GetInvolved() {
               Prefer to Just Say Hello?
             </h2>
             <p className="mt-4 font-body text-base leading-relaxed text-cc-stone">
-              Email or call Shane Wright, our Executive Director. We read every message and will
-              get back to you to set up a conversation about getting involved.
+              {CURRENT_SITE.helloLine} We read every message and will get back to you to set up a
+              conversation about getting involved.
             </p>
           </div>
 
@@ -204,9 +204,10 @@ export default function GetInvolved() {
                 </span>
               </a>
             </li>
+            {CURRENT_SITE.phone && (
             <li>
               <a
-                href="tel:+13038157613"
+                href={`tel:${CURRENT_SITE.phone.tel}`}
                 className="flex items-center gap-4 rounded-lg border border-cc-navy/10 bg-cc-warm p-4 transition-colors hover:border-cc-sky/40"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cc-sky/10 text-cc-sky">
@@ -216,10 +217,12 @@ export default function GetInvolved() {
                   <span className="block font-display text-xs font-semibold uppercase tracking-display text-cc-stone">
                     Phone
                   </span>
-                  <span className="font-body text-cc-navy">(303) 815-7613</span>
+                  <span className="font-body text-cc-navy">{CURRENT_SITE.phone.display}</span>
                 </span>
               </a>
             </li>
+            )}
+            {CURRENT_SITE.addressLines.length > 0 && (
             <li>
               <div className="flex items-center gap-4 rounded-lg border border-cc-navy/10 bg-cc-warm p-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cc-sky/10 text-cc-sky">
@@ -229,10 +232,11 @@ export default function GetInvolved() {
                   <span className="block font-display text-xs font-semibold uppercase tracking-display text-cc-stone">
                     Address
                   </span>
-                  <span className="font-body text-cc-navy">3000 Lawrence Street, Denver, CO 80205</span>
+                  <span className="font-body text-cc-navy">{CURRENT_SITE.addressLines.join(', ')}</span>
                 </span>
               </div>
             </li>
+            )}
           </ul>
         </div>
       </section>

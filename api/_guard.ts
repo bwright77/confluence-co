@@ -40,6 +40,21 @@ export function siteForOrigin(origin: string | undefined): DonateSite {
   return origin && (SITE_ORIGINS.ca as readonly string[]).includes(origin) ? 'ca' : 'co'
 }
 
+/** Stripe success/cancel URLs for a checkout started from `origin`. A cancelled
+ *  checkout returns to the page the donor started from. */
+export function checkoutReturnUrls(
+  origin: string | undefined,
+  fundSlug: string | null,
+): { site: DonateSite; successUrl: string; cancelUrl: string } {
+  const site = siteForOrigin(origin)
+  const base = RETURN_ORIGIN[site]
+  return {
+    site,
+    successUrl: `${base}/donate/thank-you?session_id={CHECKOUT_SESSION_ID}`,
+    cancelUrl: fundSlug ? `${base}/donate/${fundSlug}` : `${base}/donate`,
+  }
+}
+
 function isAllowedOrigin(origin: string | undefined): boolean {
   // Non-browser clients and most same-origin GETs may omit Origin; allow those
   // through and let the rate limit / Stripe Radar handle abuse.

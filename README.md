@@ -21,7 +21,7 @@ Website redesign for [Confluence Colorado](https://confluenceco.org), a Denver-b
 | SEO / Social | Open Graph + Twitter Card meta in `index.html`; branded share image at `public/og-image.png` |
 | Linting | ESLint (flat config) with `eslint-plugin-jsx-a11y` — accessibility rules over `src` |
 | CI/CD | GitHub Actions — lint + type-check + build, and Playwright e2e, on every push/PR |
-| E2E tests | Playwright (`npm run test:e2e`) — smoke tests for the Spanish / Google Translate behaviors (banner suppression, count-up stats, hero/nav layout, language toggle) |
+| E2E tests | Playwright (`npm run test:e2e`), run once per site (Colorado, California) — host routing, link-preview tags, donate, and the Spanish / Google Translate behaviors |
 | Payments | Stripe Checkout (hosted redirect via Vercel serverless `/api/*`) — donate flow built (Phase 4): one-time + monthly, optional fee-cover, per-project attribution |
 | Email | Mailchimp (Phase 4 — not yet integrated) |
 
@@ -69,6 +69,8 @@ Program areas (`areas.yaml`) are shared. When a site has no projects,
   have no prerendered file.
 - Site hosts, origins and OG images live in `src/site/sites.json`, which is shared
   by the app, the prerender script and the middleware.
+- Analytics: both sites report to the one Plausible site (`confluenceco.org`);
+  filter by hostname in the Plausible dashboard to see California alone.
 
 To check California routing on a Vercel preview URL before the domain is
 attached, send the preview-only override header:
@@ -96,10 +98,17 @@ CI runs on every push and PR — a type-check/build job and a Playwright e2e job
 - `eslint .` — accessibility lint (`eslint-plugin-jsx-a11y`); also `npm run lint:a11y`
 - `tsc --noEmit` — type-check
 - `vite build` — production build validation
-- `npm run test:e2e` — Playwright smoke tests (`e2e/`) against the production
-  build via `vite preview`; guards the Google Translate / Spanish behaviors
-  (banner suppression, count-up stats, hero–nav layout, language toggle).
-  Locally these auto-build and serve; run `npx playwright install chromium` once first.
+- `npm run test:e2e` — Playwright tests (`e2e/`) against the production build,
+  run twice: project `colorado` at `localhost:4173` and project `california` at
+  `www.confluence-ca.org:4173` (Chromium maps that host to this machine).
+  [`scripts/e2e-server.mjs`](scripts/e2e-server.mjs) serves `dist/` through the
+  real `middleware.ts` plus vercel.json's rewrites, so the California project sees
+  the same routing as production. `e2e/site.spec.ts` covers per-host behavior
+  (`data-site`, lockup, footer, admin redirect, OG/Twitter tags, donate fund and
+  return URLs); the rest guard donate flows and the Google Translate / Spanish
+  behaviors. Colorado-only specs are excluded from the California project in
+  `playwright.config.ts`. Locally these auto-build and serve; run
+  `npx playwright install chromium` once first.
 
 ## Domain & DNS
 

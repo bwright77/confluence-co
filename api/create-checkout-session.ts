@@ -13,7 +13,7 @@ import {
   isValidGift,
   isValidSize,
 } from '../src/lib/donate.js'
-import { RETURN_ORIGIN, rejectIfBlocked, siteForOrigin } from './_guard.js'
+import { checkoutReturnUrls, rejectIfBlocked } from './_guard.js'
 
 // Project (a.k.a. "program" in code) slugs → display titles. Hard-coded here
 // because the canonical source, src/data/programs.ts, relies on Vite's
@@ -40,12 +40,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (rejectIfBlocked(req, res)) return
-
-  // Return the donor to the site they gave on. Derived from the allowlist only;
-  // anything else (previews, localhost, no Origin) returns to Colorado.
-  const site = siteForOrigin(req.headers.origin)
-  const ORIGIN = RETURN_ORIGIN[site]
-  const SUCCESS_URL = `${ORIGIN}/donate/thank-you?session_id={CHECKOUT_SESSION_ID}`
 
   const body = (req.body ?? {}) as {
     amount?: unknown
@@ -102,6 +96,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const metadata: Stripe.MetadataParam = { program: programSlug, coverFee: String(cover) }
   if (fundSlug) metadata.fund = fundSlug
 
+  // Return the donor to the site they gave on. Derived from the allowlist only;
+  // anything else (previews, localhost, no Origin) returns to Colorado.
+  const { site, successUrl, cancelUrl } = checkoutReturnUrls(req.headers.origin, fundSlug)
+
   // A California gift — given on the California site, or to its fund from
   // anywhere — must name the legal recipient wherever Stripe describes it.
   // Colorado gifts are left exactly as they were.
@@ -153,9 +151,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const cents = chargeCents(netAmount, cover)
 
-  // A cancelled checkout returns to the page the donor started from.
-  const cancelUrl = fundSlug ? `${ORIGIN}/donate/${fundSlug}` : `${ORIGIN}/donate`
-
   try {
     let session: Stripe.Checkout.Session
 
@@ -181,7 +176,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ],
         subscription_data: { metadata, ...legalDescription },
         metadata,
-        success_url: SUCCESS_URL,
+        success_url: successUrl,
         cancel_url: cancelUrl,
       })
     } else {
@@ -218,7 +213,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ],
         payment_intent_data: { metadata, ...legalDescription },
         metadata,
-        success_url: SUCCESS_URL,
+        success_url: successUrl,
         cancel_url: cancelUrl,
       })
     }

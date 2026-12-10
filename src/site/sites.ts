@@ -25,13 +25,17 @@ export interface SiteConfig {
   hosts: string[]         // apex + www
   contactEmail: string
   contactName: string     // greeting in prefilled contact emails
-  plausibleDomain: string
+  plausibleDomain: string // both sites report to confluenceco.org; filter by hostname in Plausible
   ogImage: string
   favicon: string
   defaultFund?: string
   legalLine?: string      // shown on California pages (footer, donate)
   shareText: string       // post-donation share copy
   thankYouLine: string    // thank-you page line when the gift amount is unknown
+  footerTagline: string
+  addressLines: string[]  // footer + Get Involved; empty = no street address shown
+  phone: { display: string; tel: string } | null
+  helloLine: string       // Get Involved "Prefer to just say hello?" lead-in
   home: { eyebrow: string | null; subhead: string; title: string }
   hero: {
     image: string
@@ -52,6 +56,12 @@ export const SITES: Record<SiteId, SiteConfig> = {
     contactEmail: 'shane@confluenceco.org',
     contactName: 'Shane',
     thankYouLine: 'Your generosity puts youth to work on the land and water across Denver.',
+    // TODO(Shane): replace with the verbatim mission statement.
+    footerTagline:
+      "Building the next generation of environmental stewards by connecting Denver's youth to the land, water, and community they call home.",
+    addressLines: ['3000 Lawrence Street', 'Denver, CO 80205'],
+    phone: { display: '(303) 815-7613', tel: '+13038157613' },
+    helloLine: 'Email or call Shane Wright, our Executive Director.',
     shareText:
       'I just supported Confluence Colorado — youth restoring rivers, growing food, and caring for parks across Denver.',
     home: {
@@ -93,6 +103,13 @@ export const SITES: Record<SiteId, SiteConfig> = {
     defaultFund: CA_FUND,
     legalLine: CA_LEGAL_LINE,
     thankYouLine: "Your generosity connects California's youth to land, water, and community.",
+    // TODO(Matt): California's own tagline, address and phone. Until then, the
+    // approved home subhead, and no address or phone rather than Colorado's.
+    footerTagline:
+      "Connecting California's youth to land, water, and community through environmental stewardship and outdoor education.",
+    addressLines: [],
+    phone: null,
+    helloLine: 'Send us an email.',
     shareText:
       'I just supported Confluence California — connecting young people to land, water, and community.',
     home: {

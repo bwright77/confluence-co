@@ -53,12 +53,13 @@ test.describe('Language toggle / English restore', () => {
   test('clears a stale googtrans=es cookie on load when English is the saved choice', async ({
     page,
     context,
+    baseURL,
   }) => {
     // The reported stuck state: an explicit English preference, but a leftover
     // Spanish cookie that would otherwise make Google translate the page while
     // the control still reads EN.
     await context.addCookies([
-      { name: 'googtrans', value: '/en/es', domain: 'localhost', path: '/' },
+      { name: 'googtrans', value: '/en/es', domain: new URL(baseURL!).hostname, path: '/' },
     ])
     await page.addInitScript(() => localStorage.setItem('cc-lang', 'en'))
 
@@ -72,11 +73,12 @@ test.describe('Language toggle / English restore', () => {
   test('switching from Spanish back to English clears the cookie and updates the toggle', async ({
     page,
     context,
+    baseURL,
   }) => {
     // Drive language purely via the cookie (no init script) so the reload that
     // the English restore performs is not re-seeded with a Spanish preference.
     await context.addCookies([
-      { name: 'googtrans', value: '/en/es', domain: 'localhost', path: '/' },
+      { name: 'googtrans', value: '/en/es', domain: new URL(baseURL!).hostname, path: '/' },
     ])
 
     await page.goto('/')
@@ -145,11 +147,11 @@ test.describe('Hero heading clears the fixed nav', () => {
   async function topmostContentTop(page: import('@playwright/test').Page) {
     return page.evaluate(() => {
       const nav = document.querySelector('header')!.getBoundingClientRect()
-      // The tagline ("Denver, Colorado · Est. 2022") is the topmost text block.
-      const tagline = document
-        .getElementById('hero-heading')!
-        .previousElementSibling!.getBoundingClientRect()
-      return { navBottom: nav.bottom, contentTop: tagline.top }
+      // The topmost text block: Colorado's tagline ("Denver, Colorado · Est.
+      // 2022") above the heading; California has no tagline, so the heading.
+      const heading = document.getElementById('hero-heading')!
+      const top = (heading.previousElementSibling ?? heading).getBoundingClientRect()
+      return { navBottom: nav.bottom, contentTop: top.top }
     })
   }
 

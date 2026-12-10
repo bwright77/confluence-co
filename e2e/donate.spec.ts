@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
-const BASE = 'http://localhost:4173'
-const KADY = `${BASE}/donate/kady-youth-sheep-camp`
+// Colorado only (the california project ignores this file).
+const KADY = '/donate/kady-youth-sheep-camp'
 
 // Stub the serverless function (not running under `vite preview`) and capture
 // the exact body the page posts.
@@ -11,7 +11,7 @@ async function stubCheckout(page: import('@playwright/test').Page, sink: any[]) 
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ url: `${BASE}/donate/thank-you?session_id=cs_test_stub` }),
+      body: JSON.stringify({ url: '/donate/thank-you?session_id=cs_test_stub' }),
     })
   })
 }
@@ -75,7 +75,7 @@ test('kady page: monthly default, small one-time ladder, contacts, payload', asy
 test('generic /donate is unchanged: one-time default, full ladder, no fund', async ({ page }) => {
   const posted: any[] = []
   await stubCheckout(page, posted)
-  await page.goto(`${BASE}/donate`)
+  await page.goto('/donate')
 
   await expect(page.getByRole('button', { name: /one-time/i })).toHaveAttribute(
     'aria-pressed',
@@ -96,7 +96,7 @@ test('generic /donate is unchanged: one-time default, full ladder, no fund', asy
 // (and, server-side, pass slug validation).
 test('inherited prototype keys are not treated as valid designations', async ({ page }) => {
   for (const key of ['constructor', '__proto__', 'toString']) {
-    await page.goto(`${BASE}/donate?program=${key}`)
+    await page.goto(`/donate?program=${key}`)
     await expect(page.getByText(/Your gift supports/i)).toHaveCount(0)
   }
 })
@@ -104,7 +104,7 @@ test('inherited prototype keys are not treated as valid designations', async ({ 
 test('program query param still works on /donate', async ({ page }) => {
   const posted: any[] = []
   await stubCheckout(page, posted)
-  await page.goto(`${BASE}/donate?program=spray-council`)
+  await page.goto('/donate?program=spray-council')
   await expect(page.getByText(/SPRAY Council/i).first()).toBeVisible()
   await page.getByRole('button', { name: /^Donate \$50$/ }).click()
   await page.waitForURL(/thank-you/)
