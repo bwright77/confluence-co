@@ -27,13 +27,16 @@ const ORANGE = brand('cc-orange')
  * --mark-river, --mark-center and --mark-c (set by .cc-mark in index.css from
  * the site's tokens), so each site's palette recolors the mark.
  */
+// Class names stay literal: Tailwind only keeps @layer rules for classes it
+// can read in the source, and a built `cc-mark--${variant}` silently dropped
+// the dark rule (white river) from the CSS.
 export function CCBug({ variant = 'light', className = '' }: LogoProps) {
   const site = useSite()
   return (
     <svg
       viewBox="0 0 400 400"
       xmlns="http://www.w3.org/2000/svg"
-      className={`cc-mark cc-mark--${variant} ${className}`}
+      className={`${variant === 'dark' ? 'cc-mark cc-mark--dark' : 'cc-mark'} ${className}`}
       aria-label={site.name}
       role="img"
     >
