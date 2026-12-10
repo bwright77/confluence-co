@@ -3,6 +3,7 @@ import caHero from '../assets/hero-ca-coast.jpg'
 // Host, origin and meta facts shared with the build script
 // (scripts/prerender-og.mjs) and the edge middleware (middleware.ts).
 import SITE_META from './sites.json'
+import { CA_FUND, CA_LEGAL_LINE, CA_PHOTO_OVERLAY } from '../lib/donate'
 
 // One build serves both public sites; the request host picks which (see
 // useSite.ts). Everything behind the public pages (admin, donations, Stripe,
@@ -30,6 +31,7 @@ export interface SiteConfig {
   defaultFund?: string
   legalLine?: string      // shown on California pages (footer, donate)
   shareText: string       // post-donation share copy
+  thankYouLine: string    // thank-you page line when the gift amount is unknown
   home: { eyebrow: string | null; subhead: string; title: string }
   hero: {
     image: string
@@ -49,6 +51,7 @@ export const SITES: Record<SiteId, SiteConfig> = {
     lockupWord: 'Colorado',
     contactEmail: 'shane@confluenceco.org',
     contactName: 'Shane',
+    thankYouLine: 'Your generosity puts youth to work on the land and water across Denver.',
     shareText:
       'I just supported Confluence Colorado — youth restoring rivers, growing food, and caring for parks across Denver.',
     home: {
@@ -87,9 +90,9 @@ export const SITES: Record<SiteId, SiteConfig> = {
     // Hosts are in sites.json. Never confluenceca.org (no hyphen): a third party owns it.
     contactEmail: 'matt@confluence-ca.org',
     contactName: 'Matt',
-    defaultFund: 'confluence-california',
-    legalLine:
-      'Confluence California is a program of Confluence Colorado, a 501(c)(3) nonprofit (EIN 88-1757678).',
+    defaultFund: CA_FUND,
+    legalLine: CA_LEGAL_LINE,
+    thankYouLine: "Your generosity connects California's youth to land, water, and community.",
     shareText:
       'I just supported Confluence California — connecting young people to land, water, and community.',
     home: {
@@ -101,50 +104,16 @@ export const SITES: Record<SiteId, SiteConfig> = {
     hero: {
       // Sunset over the coastal ridge and ocean. On mobile the photo is scaled
       // up from the bottom so the sun clears the text; on desktop it's
-      // anchored at the bottom so the sun sits above the headline. No color
-      // tint: the Colorado teal wash turns the sunset gray. Values tuned at
-      // 1440×900 and 390×844.
+      // anchored at the bottom so the sun sits above the headline. One even,
+      // warm overlay and no shaped scrims: radial/stacked gradients read as a
+      // shadow blob on this photo, and a cool (teal/blue-black) wash turns the
+      // blown-out sun gray. Values tuned at 1440×900 and 390×844.
       image: caHero,
       imgClass:
         'absolute inset-x-0 bottom-0 w-full h-[135%] md:inset-0 md:h-full object-cover object-[42%_100%] md:object-[50%_100%]',
       filter: 'saturate(0.95) contrast(1.05)',
-      tint: null,
-      overlays: [
-        // Bottom gradient (lighter than Colorado's)
-        {
-          className: 'absolute inset-0',
-          background:
-            'linear-gradient(to top, rgba(0,14,20,0.92) 0%, rgba(0,14,20,0.70) 22%, rgba(0,14,20,0.25) 42%, rgba(0,14,20,0) 62%)',
-        },
-        // Vignette (lighter)
-        {
-          className: 'absolute inset-0',
-          background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,14,24,0.30) 100%)',
-        },
-        // Nav fade keeps the lockup readable over the bright sky. Mobile needs
-        // more because the scaled-up photo puts the sun near the nav.
-        {
-          className: 'absolute inset-x-0 top-0 h-48 hidden md:block',
-          background:
-            'linear-gradient(to bottom, rgba(0,12,16,0.62) 0%, rgba(0,12,16,0.30) 55%, transparent 100%)',
-        },
-        {
-          className: 'absolute inset-x-0 top-0 h-56 md:hidden',
-          background:
-            'linear-gradient(to bottom, rgba(0,12,16,0.90) 0%, rgba(0,12,16,0.78) 40%, rgba(0,12,16,0.30) 75%, transparent 100%)',
-        },
-        // Text scrims
-        {
-          className: 'absolute inset-0 hidden md:block',
-          background:
-            'radial-gradient(ellipse 46% 30% at 50% 61%, rgba(0,12,16,0.84) 0%, rgba(0,12,16,0.76) 55%, rgba(0,12,16,0.30) 85%, transparent 100%)',
-        },
-        {
-          className: 'absolute inset-0 md:hidden',
-          background:
-            'linear-gradient(to top, rgba(0,12,16,0.94) 0%, rgba(0,12,16,0.86) 52%, rgba(0,12,16,0.55) 60%, rgba(0,12,16,0.15) 70%, transparent 78%)',
-        },
-      ],
+      tint: CA_PHOTO_OVERLAY,
+      overlays: [],
       headlineShadow: '0 1px 18px rgba(0,0,0,0.45)',
     },
   },

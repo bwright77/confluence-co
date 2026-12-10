@@ -153,14 +153,20 @@ export default function Donate({ fund }: Props) {
           className="absolute inset-0 h-full w-full object-cover object-center"
           style={{ filter: 'saturate(0.9) contrast(1.04)' }}
         />
-        <div className="absolute inset-0" style={{ background: 'rgba(0, 44, 70, 0.58)' }} />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(0,20,35,0.60) 0%, rgba(0,20,35,0.28) 50%, rgba(0,20,35,0.60) 100%)',
-          }}
-        />
+        {fund?.heroOverlay ? (
+          <div className="absolute inset-0" style={{ background: fund.heroOverlay }} />
+        ) : (
+          <>
+            <div className="absolute inset-0" style={{ background: 'rgba(0, 44, 70, 0.58)' }} />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(0,20,35,0.60) 0%, rgba(0,20,35,0.28) 50%, rgba(0,20,35,0.60) 100%)',
+              }}
+            />
+          </>
+        )}
         <div className="container-site relative z-10 max-w-3xl text-center">
           <p className="mb-3 font-display text-xs font-semibold uppercase tracking-poster text-cc-sky-bright md:text-sm">
             Support the Work
@@ -176,7 +182,7 @@ export default function Donate({ fund }: Props) {
       {/* Donate form */}
       <section className="section-pad bg-cc-warm">
         <div className="container-site max-w-xl">
-          {fund && (
+          {fund?.lockup && (
             <div className="mb-10">
               <FundLockup lockup={fund.lockup} />
             </div>

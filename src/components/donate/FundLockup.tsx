@@ -14,7 +14,7 @@ const NIGHT = '#122634'
 const RUST = '#BC5A32'
 
 interface Props {
-  lockup: Fund['lockup']
+  lockup: NonNullable<Fund['lockup']>
 }
 
 export default function FundLockup({ lockup }: Props) {

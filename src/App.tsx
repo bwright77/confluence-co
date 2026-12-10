@@ -18,6 +18,13 @@ import NotFound from './pages/NotFound'
 import { ProtectedRoute } from './components/admin/ProtectedRoute'
 import { programAreaRedirects } from './routes/redirects'
 import { FUNDS } from './lib/donate'
+import { CURRENT_SITE } from './site/useSite'
+import { onSite } from './site/content'
+
+// Fund pages this site routes, and the fund its plain /donate defaults to
+// (California gives to its own fund; Colorado to the general fund).
+const SITE_FUNDS = Object.values(FUNDS).filter((fund) => onSite(fund, CURRENT_SITE.id))
+const DEFAULT_FUND = CURRENT_SITE.defaultFund ? FUNDS[CURRENT_SITE.defaultFund] : undefined
 
 // The OMP admin surface is lazy-loaded so its deps (supabase, lucide,
 // react-hook-form, zod) split out of the marketing bundle — they download only
@@ -223,12 +230,12 @@ export default function App() {
 
           <Route path="/impact" element={<Impact />} />
           <Route path="/get-involved" element={<GetInvolved />} />
-          <Route path="/donate" element={<Donate />} />
+          <Route path="/donate" element={<Donate fund={DEFAULT_FUND} />} />
           <Route path="/donate/thank-you" element={<DonateThankYou />} />
 
           {/* Designated-fund donate pages, e.g. /donate/kady-youth-sheep-camp.
               Static paths, so they can't collide with /donate/thank-you. */}
-          {Object.values(FUNDS).map((fund) => (
+          {SITE_FUNDS.map((fund) => (
             <Route
               key={fund.slug}
               path={`/donate/${fund.slug}`}
