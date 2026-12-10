@@ -154,13 +154,17 @@ export default function Footer() {
       <div className="border-t border-cc-navy/15">
         <div className="container-site py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-body text-xs text-cc-navy/75">
-            © 2026 Confluence Colorado. All rights reserved.{' '}
-            {site.legalLine ?? 'EIN 88-1757678 · 501(c)(3) nonprofit ·'} Your donation may be tax-deductible.{' '}
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-cc-navy">
+            {/* California's legal line is long, so it drops "All rights reserved."
+                to keep the bar on one line at desktop widths. */}
+            {site.legalLine
+              ? `© 2026 Confluence Colorado. ${site.legalLine}`
+              : '© 2026 Confluence Colorado. All rights reserved. EIN 88-1757678 · 501(c)(3) nonprofit ·'}{' '}
+            Your donation may be tax-deductible.{' '}
+            <Link to="/privacy" className="whitespace-nowrap underline underline-offset-2 hover:text-cc-navy">
               Privacy Policy
             </Link>
           </p>
-          <p className="font-body text-xs text-cc-navy/75 italic">
+          <p className="font-body text-xs text-cc-navy/75 italic whitespace-nowrap">
             the confluence of people and place
           </p>
         </div>
