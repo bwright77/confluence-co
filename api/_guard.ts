@@ -17,6 +17,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 const ALLOWED_ORIGINS = new Set([
   'https://confluenceco.org',
   'https://www.confluenceco.org',
+  'https://confluence-ca.org',
+  'https://www.confluence-ca.org',
 ])
 
 function isAllowedOrigin(origin: string | undefined): boolean {
