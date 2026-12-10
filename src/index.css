@@ -23,6 +23,22 @@
     --cc-stone: 91 98 110;        /* #5b626e */
   }
 
+  /* Confluence California — "Coast" palette. Same roles as Colorado:
+     cc-sky stays a large-display/decorative accent only (2.2:1 on white);
+     text uses the -ink / -bright shades, all WCAG AA on their backgrounds.
+     Neutrals (clay, slate, dark, stone) are shared. */
+  [data-site="ca"] {
+    --cc-navy: 14 74 71;          /* #0E4A47 Cypress */
+    --cc-sky: 232 163 23;         /* #E8A317 Golden Poppy */
+    --cc-sky-ink: 138 90 0;       /* #8A5A00 Poppy Ink — 5.9:1 white, 4.7:1 sand */
+    --cc-sky-bright: 242 193 78;  /* #F2C14E Poppy Bright — 6.0:1 on Cypress */
+    --cc-orange: 166 58 34;       /* #A63A22 Redwood — white text 6.5:1 */
+    --cc-sage: 126 140 92;        /* #7E8C5C Chaparral */
+    --cc-sage-ink: 85 97 59;      /* #55613B Chaparral Ink — 6.7:1 white */
+    --cc-sand: 243 228 194;       /* #F3E4C2 Golden Hills */
+    --cc-warm: 245 243 238;       /* #F5F3EE Coastal Fog */
+  }
+
   html {
     scroll-behavior: smooth;
   }
