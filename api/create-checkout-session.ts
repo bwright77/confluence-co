@@ -10,8 +10,8 @@ import {
   isValidFund,
   isValidGift,
   isValidSize,
-} from '../src/lib/donate'
-import { rejectIfBlocked } from './_guard'
+} from '../src/lib/donate.js'
+import { rejectIfBlocked } from './_guard.js'
 
 // Project (a.k.a. "program" in code) slugs → display titles. Hard-coded here
 // because the canonical source, src/data/programs.ts, relies on Vite's

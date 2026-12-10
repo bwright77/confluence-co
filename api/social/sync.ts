@@ -6,7 +6,7 @@ import yaml from 'js-yaml'
 import {
   supabase, IMAGE_BUCKET, NEWS_PATH, AREAS_PATH,
   missingEnv, adminUserId, isCron, readRepoFile,
-} from './_shared'
+} from './_shared.js'
 
 // Pulls new Facebook Page posts into the social_posts review queue, each with a
 // Claude-drafted news entry. Nothing here touches the public site — an admin

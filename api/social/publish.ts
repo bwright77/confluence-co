@@ -4,7 +4,7 @@ import yaml from 'js-yaml'
 import {
   supabase, IMAGE_BUCKET, NEWS_PATH, AREAS_PATH, GH_BRANCH,
   missingEnv, adminUserId, gh, readRepoFile,
-} from './_shared'
+} from './_shared.js'
 
 // Publishes a reviewed social post to "The current": one commit on main that
 // prepends the entry to src/content/news.yaml and adds its image under
