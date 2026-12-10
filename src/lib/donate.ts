@@ -138,8 +138,7 @@ export const FUNDS: Record<string, Fund> = {
       'one-time': [25, 50, 100, 250, 500],
       monthly: [10, 25, 50, 100],
     },
-    // TODO(Matt): add a major-gifts contact once matt@confluence-ca.org receives mail.
-    contacts: [],
+    contacts: [{ name: 'Matt Holmes', org: 'Confluence California', email: 'matt@confluence-ca.org' }],
     // TODO(Matt): confirm impact copy.
     impactOneTime: "Your gift connects California's youth to land, water, and community.",
     impactMonthly:

@@ -136,6 +136,10 @@ test('California donate gives to the California fund and names the legal recipie
   await expect(page).toHaveTitle('Donate to Confluence California · Confluence California')
   await expect(page.getByText(LEGAL).first()).toBeVisible()
   await expect(page.getByText(/100% of my gift reaches Confluence California/i)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Matt Holmes' })).toHaveAttribute(
+    'href',
+    'mailto:matt@confluence-ca.org',
+  )
 
   await page.getByRole('button', { name: /^Donate \$50$/ }).click()
   await page.waitForURL(/thank-you/)
