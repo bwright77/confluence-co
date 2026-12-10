@@ -11,7 +11,7 @@
 // error here takes down both sites.
 
 import { next, rewrite } from '@vercel/functions/middleware'
-import SITES from './src/site/sites.json'
+import SITES from './src/site/sites.json' with { type: 'json' }
 
 const CA_HOSTS = new Set(SITES.ca.hosts)
 const ADMIN_ORIGIN = SITES.co.canonicalOrigin
@@ -32,6 +32,8 @@ function isCaliforniaRequest(request: Request, host: string): boolean {
 }
 
 export const config = {
+  // Vercel's recommended runtime for Routing Middleware (edge is deprecated).
+  runtime: 'nodejs',
   // Never run on built assets or serverless functions.
   matcher: ['/((?!api/|assets/).*)'],
 }
