@@ -1,6 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import Stripe from 'stripe'
 import {
+  CA_FUND,
+  CA_LEGAL_LINE,
   FUNDS,
   GIFTS,
   chargeCents,
@@ -11,7 +13,7 @@ import {
   isValidGift,
   isValidSize,
 } from '../src/lib/donate.js'
-import { rejectIfBlocked } from './_guard.js'
+import { RETURN_ORIGIN, rejectIfBlocked, siteForOrigin } from './_guard.js'
 
 // Project (a.k.a. "program" in code) slugs → display titles. Hard-coded here
 // because the canonical source, src/data/programs.ts, relies on Vite's
@@ -30,8 +32,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? '', {
   apiVersion: '2026-05-27.dahlia',
 })
 
-const ORIGIN = 'https://confluenceco.org'
-const SUCCESS_URL = `${ORIGIN}/donate/thank-you?session_id={CHECKOUT_SESSION_ID}`
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
@@ -40,6 +40,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (rejectIfBlocked(req, res)) return
+
+  // Return the donor to the site they gave on. Derived from the allowlist only;
+  // anything else (previews, localhost, no Origin) returns to Colorado.
+  const site = siteForOrigin(req.headers.origin)
+  const ORIGIN = RETURN_ORIGIN[site]
+  const SUCCESS_URL = `${ORIGIN}/donate/thank-you?session_id={CHECKOUT_SESSION_ID}`
 
   const body = (req.body ?? {}) as {
     amount?: unknown
@@ -95,6 +101,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const monthly = frequency === 'monthly'
   const metadata: Stripe.MetadataParam = { program: programSlug, coverFee: String(cover) }
   if (fundSlug) metadata.fund = fundSlug
+
+  // A California gift — given on the California site, or to its fund from
+  // anywhere — must name the legal recipient wherever Stripe describes it.
+  // Colorado gifts are left exactly as they were.
+  const california = site === 'ca' || fundSlug === CA_FUND
+  if (california) metadata.site = 'ca'
+  const legalDescription = california ? { description: CA_LEGAL_LINE } : {}
+  const orgName = california ? 'Confluence California' : 'Confluence Colorado'
 
   // Thank-you gift (deep-linked from a fund's own site as ?gift=<id>). The
   // catalog here is authoritative for the amount and FMV — never trust the
@@ -156,15 +170,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               unit_amount: cents,
               recurring: { interval: 'month' },
               product_data: {
+                ...legalDescription,
                 name: designationTitle
                   ? `Monthly gift — ${designationTitle}`
-                  : 'Monthly gift to Confluence Colorado',
+                  : `Monthly gift to ${orgName}`,
               },
             },
             quantity: 1,
           },
         ],
-        subscription_data: { metadata },
+        subscription_data: { metadata, ...legalDescription },
         metadata,
         success_url: SUCCESS_URL,
         cancel_url: cancelUrl,
@@ -190,17 +205,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               currency: 'usd',
               unit_amount: cents,
               product_data: {
+                ...legalDescription,
                 name: giftLabelForName
                   ? `Donation — ${designationTitle} (${giftLabelForName})`
                   : designationTitle
                     ? `Donation — ${designationTitle}`
-                    : 'Donation to Confluence Colorado',
+                    : `Donation to ${orgName}`,
               },
             },
             quantity: 1,
           },
         ],
-        payment_intent_data: { metadata },
+        payment_intent_data: { metadata, ...legalDescription },
         metadata,
         success_url: SUCCESS_URL,
         cancel_url: cancelUrl,

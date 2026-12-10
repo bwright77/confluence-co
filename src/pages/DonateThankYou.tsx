@@ -76,13 +76,14 @@ export default function DonateThankYou() {
         <h1 className="heading-display text-3xl text-cc-navy md:text-4xl">Thank You</h1>
 
         <p className="mx-auto mt-4 max-w-md font-body text-lg leading-relaxed text-cc-navy" aria-live="polite">
-          {personalized ??
-            'Your generosity puts youth to work on the land and water across Denver.'}
+          {personalized ?? CURRENT_SITE.thankYouLine}
         </p>
 
         <p className="mx-auto mt-3 max-w-md font-body text-sm leading-relaxed text-cc-stone">
-          A receipt is on its way to your email. Confluence Colorado is a 501(c)(3); your gift is
-          tax-deductible to the extent allowed by law.
+          A receipt is on its way to your email.{' '}
+          {CURRENT_SITE.legalLine
+            ? `${CURRENT_SITE.legalLine} Your gift is tax-deductible to the extent allowed by law.`
+            : 'Confluence Colorado is a 501(c)(3); your gift is tax-deductible to the extent allowed by law.'}
         </p>
 
         <div className="mt-8">

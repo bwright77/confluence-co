@@ -19,6 +19,19 @@ export const TAX_STATEMENT =
   'Donations are tax-deductible to the extent allowed by law. No goods or services ' +
   'are provided in exchange for contributions.'
 
+// Confluence California is a program of Confluence Colorado, not a separate
+// charity, so every California gift must name the legal recipient: on the
+// California footer and donate page, and in the Stripe description the donor
+// sees at checkout and on the receipt. sites.ts reuses this as `legalLine`.
+export const CA_LEGAL_LINE =
+  'Confluence California is a program of Confluence Colorado, a 501(c)(3) nonprofit (EIN 88-1757678).'
+
+export const CA_FUND = 'confluence-california'
+
+// The one overlay used on California's sunset photo (home hero, donate hero):
+// even and warm, so the sun stays golden instead of going gray.
+export const CA_PHOTO_OVERLAY = 'rgba(24, 12, 0, 0.30)'
+
 // Designated funds — money Confluence raises, as fiscal sponsor, for a partner's
 // project. Distinct from `program` (a Confluence project of our own): the donor
 // gives to Confluence, which holds discretion and control over the funds and
@@ -40,8 +53,11 @@ export interface Fund {
   heroLede: string
   /** Self-hosted hero background under public/. Never hotlink a partner's site. */
   heroImage: string
-  /** Partner's own logo, shown between the hero and the donate card. */
-  lockup: {
+  /** One flat overlay replacing the default teal wash + gradient on the hero. */
+  heroOverlay?: string
+  /** Partner's own logo, shown between the hero and the donate card. Omit when
+   *  the site's own wordmark already names the recipient. */
+  lockup?: {
     /** Mark artwork, in the colourway for a light background. */
     mark: string
     wordmark: string
@@ -62,6 +78,10 @@ export interface Fund {
   // TODO(Shane): confirm tiered impact framing with Roy Kady, then tier these.
   impactOneTime: string
   impactMonthly: string
+  /** Sites that route a page for this fund. Absent = Colorado only (see src/site/content.ts).
+   *  Spelled out rather than importing SiteId: sites.ts is Vite-only, and this file
+   *  also runs in the Node functions. */
+  sites?: ('co' | 'ca')[]
 }
 
 export const FUNDS: Record<string, Fund> = {
@@ -98,6 +118,33 @@ export const FUNDS: Record<string, Fund> = {
     impactMonthly:
       'Your monthly gift sustains the apprenticeship season after season, so the old songs are ' +
       'learned again.',
+  },
+  // Confluence California's own giving. Not a fiscal sponsorship — it's a program
+  // of Confluence Colorado — but it uses the fund machinery so California gifts
+  // are designated, reported, and described separately. The California site's
+  // /donate defaults to it (SITES.ca.defaultFund).
+  [CA_FUND]: {
+    slug: CA_FUND,
+    title: 'Confluence California',
+    heroLede:
+      "Your gift connects California's youth to land, water, and community through environmental " +
+      'stewardship and outdoor education.',
+    heroImage: '/funds/confluence-california/hero.jpg',
+    heroOverlay: CA_PHOTO_OVERLAY,
+    sponsorshipNote: CA_LEGAL_LINE,
+    beneficiary: 'Confluence California',
+    defaultFrequency: 'one-time',
+    presets: {
+      'one-time': [25, 50, 100, 250, 500],
+      monthly: [10, 25, 50, 100],
+    },
+    // TODO(Matt): add a major-gifts contact once matt@confluence-ca.org receives mail.
+    contacts: [],
+    // TODO(Matt): confirm impact copy.
+    impactOneTime: "Your gift connects California's youth to land, water, and community.",
+    impactMonthly:
+      "Your monthly gift keeps California's youth connected to land, water, and community all year.",
+    sites: ['ca'],
   },
 }
 

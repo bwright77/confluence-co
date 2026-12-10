@@ -14,12 +14,31 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 //    instances. Stripe Radar is the real card-testing/fraud defense; this just
 //    raises the cost of casual abuse.
 
-const ALLOWED_ORIGINS = new Set([
-  'https://confluenceco.org',
-  'https://www.confluenceco.org',
-  'https://confluence-ca.org',
-  'https://www.confluence-ca.org',
-])
+// Production origins, by site. Hard-coded rather than read from
+// src/site/sites.json: these functions run unbundled in Node, and an allowlist
+// is worth keeping greppable. Keep in step with sites.json `hosts`.
+const SITE_ORIGINS = {
+  co: ['https://confluenceco.org', 'https://www.confluenceco.org'],
+  ca: ['https://confluence-ca.org', 'https://www.confluence-ca.org'],
+} as const
+
+export type DonateSite = keyof typeof SITE_ORIGINS
+
+const ALLOWED_ORIGINS = new Set<string>([...SITE_ORIGINS.co, ...SITE_ORIGINS.ca])
+
+// Where Stripe sends the donor back to, per site. Never the request's Origin
+// itself: an unvalidated Origin would let any page bounce donors through our
+// checkout to a URL it chose. Colorado keeps its pre-California value.
+export const RETURN_ORIGIN: Record<DonateSite, string> = {
+  co: 'https://confluenceco.org',
+  ca: 'https://www.confluence-ca.org',
+}
+
+/** The site an exactly-allowlisted production Origin belongs to; Colorado otherwise
+ *  (missing Origin, previews, localhost). */
+export function siteForOrigin(origin: string | undefined): DonateSite {
+  return origin && (SITE_ORIGINS.ca as readonly string[]).includes(origin) ? 'ca' : 'co'
+}
 
 function isAllowedOrigin(origin: string | undefined): boolean {
   // Non-browser clients and most same-origin GETs may omit Origin; allow those
