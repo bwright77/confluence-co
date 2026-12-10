@@ -231,8 +231,8 @@ export default function Nav() {
             preserveAspectRatio="xMidYMax slice"
             className="absolute bottom-0 w-full"
           >
-            <path fill="#004667" opacity="0.6" d="M0,812 V550 Q80,510 160,490 Q240,470 300,510 Q340,540 375,520 V812 Z" />
-            <path fill="#009dd6" opacity="0.3" d="M0,812 V650 Q100,620 200,630 Q300,640 375,625 V812 Z" />
+            <path className="fill-cc-navy" opacity="0.6" d="M0,812 V550 Q80,510 160,490 Q240,470 300,510 Q340,540 375,520 V812 Z" />
+            <path className="fill-cc-sky" opacity="0.3" d="M0,812 V650 Q100,620 200,630 Q300,640 375,625 V812 Z" />
             <path fill="#4A6741" opacity="0.5" d="M0,812 V705 Q100,692 200,700 Q300,708 375,698 V812 Z" />
           </svg>
         </div>

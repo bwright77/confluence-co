@@ -82,7 +82,7 @@ export default function Hero() {
             style={{ fontSize: 'clamp(2.4rem, 6.5vw, 5rem)', letterSpacing: '0.05em' }}
           >
             At the{' '}
-            <span style={{ color: '#009dd6' }}>Confluence</span>
+            <span className="text-cc-sky">Confluence</span>
             <br />
             <span style={{ fontSize: '0.62em', letterSpacing: '0.1em' }}>
               of People &amp; Place
@@ -106,8 +106,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/donate"
-              className="font-display font-bold uppercase tracking-display text-white px-8 py-4 rounded text-sm md:text-base transition-all duration-200 hover:scale-105 shadow-lg"
-              style={{ backgroundColor: '#b44b00' }}
+              className="font-display font-bold uppercase tracking-display text-white px-8 py-4 rounded text-sm md:text-base transition-all duration-200 hover:scale-105 shadow-lg bg-cc-orange"
             >
               Support Our Work
             </Link>

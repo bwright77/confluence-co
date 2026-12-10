@@ -57,7 +57,7 @@ export default function CTASection() {
           />
           {/* River — bright amid darkness */}
           <path
-            fill="#009dd6"
+            className="fill-cc-sky"
             opacity="0.5"
             d="M0,400 V385 Q180,375 360,380 Q540,385 720,375 Q900,365 1080,372 Q1260,379 1440,375 V400 Z"
           />
