@@ -52,9 +52,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="font-body text-cc-navy/80 text-sm leading-relaxed">
-              {/* TODO: Replace with verbatim mission statement from Shane */}
-              Building the next generation of environmental stewards by connecting Denver's
-              youth to the land, water, and community they call home.
+              {site.footerTagline}
             </p>
           </div>
 
@@ -102,13 +100,16 @@ export default function Footer() {
               Connect
             </h3>
             <address className="not-italic font-body text-sm text-cc-navy/60 space-y-1 mb-4" translate="no">
-              <p>3000 Lawrence Street</p>
-              <p>Denver, CO 80205</p>
-              <p>
-                <a href="tel:+13038157613" className="hover:text-cc-navy transition-colors">
-                  (303) 815-7613
-                </a>
-              </p>
+              {site.addressLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              {site.phone && (
+                <p>
+                  <a href={`tel:${site.phone.tel}`} className="hover:text-cc-navy transition-colors">
+                    {site.phone.display}
+                  </a>
+                </p>
+              )}
               <p>
                 <a href={`mailto:${site.contactEmail}`} className="hover:text-cc-navy transition-colors">
                   {site.contactEmail}
