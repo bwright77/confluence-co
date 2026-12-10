@@ -220,13 +220,13 @@ export default function About() {
       </section>
 
       {/* Legal + CTA */}
-      <section className="relative section-pad bg-cc-dark overflow-hidden">
+      <section className="relative section-pad bg-cc-night overflow-hidden">
         {/* Decorative landscape shapes */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" className="absolute bottom-0 w-full h-full">
             <path className="fill-cc-navy" opacity="0.5" d="M0,320 V200 Q200,160 400,180 Q600,200 800,170 Q1000,140 1200,165 Q1340,180 1440,160 V320 Z" />
             <path className="fill-cc-sky" opacity="0.2" d="M0,320 V250 Q300,225 600,235 Q900,245 1200,230 Q1340,222 1440,225 V320 Z" />
-            <path fill="#3D5E42" opacity="0.4" d="M0,320 V278 Q200,260 400,268 Q600,276 800,262 Q1000,250 1200,260 Q1340,267 1440,264 V320 Z" />
+            <path style={{ fill: 'rgb(var(--dusk-hill))' }} opacity="0.4" d="M0,320 V278 Q200,260 400,268 Q600,276 800,262 Q1000,250 1200,260 Q1340,267 1440,264 V320 Z" />
           </svg>
         </div>
         <div className="relative z-10 container-site">

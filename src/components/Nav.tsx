@@ -216,7 +216,7 @@ export default function Nav() {
       {/* Mobile full-screen overlay */}
       <div
         ref={mobileMenuRef}
-        className={`lg:hidden fixed inset-0 z-[60] bg-cc-dark transition-opacity duration-300 ${
+        className={`lg:hidden fixed inset-0 z-[60] bg-cc-night transition-opacity duration-300 ${
           mobileOpen
             ? 'opacity-100 visible pointer-events-auto'
             : 'opacity-0 invisible pointer-events-none'
@@ -235,7 +235,7 @@ export default function Nav() {
           >
             <path className="fill-cc-navy" opacity="0.6" d="M0,812 V550 Q80,510 160,490 Q240,470 300,510 Q340,540 375,520 V812 Z" />
             <path className="fill-cc-sky" opacity="0.3" d="M0,812 V650 Q100,620 200,630 Q300,640 375,625 V812 Z" />
-            <path fill="#4A6741" opacity="0.5" d="M0,812 V705 Q100,692 200,700 Q300,708 375,698 V812 Z" />
+            <path style={{ fill: 'rgb(var(--dusk-meadow))' }} opacity="0.5" d="M0,812 V705 Q100,692 200,700 Q300,708 375,698 V812 Z" />
           </svg>
         </div>
 

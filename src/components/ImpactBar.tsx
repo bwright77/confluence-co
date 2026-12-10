@@ -23,7 +23,7 @@ function Stat({ value, suffix, label, trigger, duration }: StatProps) {
             Digits need no translation; the aria-label above stays translatable. */}
         <span translate="no">
           {count}
-          <span className="text-cc-orange">{suffix}</span>
+          <span className="text-cc-orange-bright">{suffix}</span>
         </span>
       </span>
       <span className="font-display font-semibold uppercase tracking-display text-white/80 text-sm md:text-base mt-2">
@@ -52,7 +52,7 @@ export default function ImpactBar() {
     <section
       ref={ref}
       aria-label="Impact statistics"
-      className="bg-cc-dark py-16 md:py-20"
+      className="bg-cc-night py-16 md:py-20"
     >
       <div className="container-site">
         <p className="text-center font-display font-semibold uppercase tracking-poster text-cc-sky text-xs md:text-sm mb-10 md:mb-12">

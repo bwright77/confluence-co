@@ -26,7 +26,8 @@ export default function CTASection() {
       <div
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(to bottom, #0D1A2E 0%, #1A2A40 20%, #3A2840 50%, #6A3830 75%, #9A4A35 90%, #B45A40 100%)',
+          background:
+            'linear-gradient(to bottom, rgb(var(--dusk-1)) 0%, rgb(var(--dusk-2)) 20%, rgb(var(--dusk-3)) 50%, rgb(var(--dusk-4)) 75%, rgb(var(--dusk-5)) 90%, rgb(var(--dusk-6)) 100%)',
         }}
         aria-hidden="true"
       />
@@ -41,18 +42,18 @@ export default function CTASection() {
         >
           {/* Mountains */}
           <path
-            fill="#2A1A30"
+            style={{ fill: 'rgb(var(--dusk-ridge))' }}
             opacity="0.9"
             d="M0,400 V240 Q80,200 150,180 Q240,155 300,130 Q380,100 450,130 Q510,155 560,120 Q630,80 700,105 Q770,130 830,100 Q900,65 970,90 Q1040,115 1110,85 Q1180,55 1250,90 Q1320,125 1380,110 Q1420,100 1440,120 V400 Z"
           />
           {/* Foothills */}
           <path
-            fill="#1A1220"
+            style={{ fill: 'rgb(var(--dusk-foothill))' }}
             d="M0,400 V310 Q150,285 300,295 Q450,305 600,285 Q750,265 900,280 Q1050,295 1200,285 Q1320,278 1440,290 V400 Z"
           />
           {/* Treeline */}
           <path
-            fill="#0A0C0E"
+            style={{ fill: 'rgb(var(--dusk-trees))' }}
             d="M0,400 V348 Q200,332 400,342 Q600,352 800,338 Q1000,324 1200,336 Q1340,344 1440,340 V400 Z"
           />
           {/* River — bright amid darkness */}
@@ -88,7 +89,7 @@ export default function CTASection() {
         >
           Be Part of Something
           <br />
-          <span className="text-cc-orange">Bigger</span>
+          <span className="text-cc-orange-bright">Bigger</span>
         </motion.h2>
 
         <motion.p
