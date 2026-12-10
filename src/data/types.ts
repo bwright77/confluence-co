@@ -1,3 +1,5 @@
+import type { SiteId } from '../site/sites'
+
 export type ProgramStatus = 'active' | 'completed'
 
 export type AreaColorToken =
@@ -74,6 +76,9 @@ export interface Program {
 
   /** Program areas this project fits into — any number, no primary/lead. */
   areas: string[]
+
+  /** Which public sites list this project. Absent = ['co']. */
+  sites?: SiteId[]
 
   funder?: Funder
   location?: Location

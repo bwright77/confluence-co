@@ -8,7 +8,8 @@ import ProgramCard from '../components/programs/ProgramCard'
 import ProgramFilters, { type ProgramFilterState } from '../components/programs/ProgramFilters'
 import { areaColors } from '../components/programs/areaColors'
 import type { ProgramStatus } from '../data/types'
-import { pageTitle } from '../site/useSite'
+import { pageTitle, useSite } from '../site/useSite'
+import { SITES } from '../site/sites'
 
 const VALID_STATUSES: (ProgramStatus | 'all')[] = ['all', 'active', 'completed']
 
@@ -41,6 +42,38 @@ function serializeFilters(state: ProgramFilterState): URLSearchParams {
   if (state.status !== 'all') params.set('status', state.status)
   if (state.query.trim()) params.set('q', state.query.trim())
   return params
+}
+
+// A site with no projects yet (California at launch) gets this instead of
+// zero-count area cards and an empty grid.
+function LaunchingSoon() {
+  const site = useSite()
+  return (
+    <section className="section-pad">
+      <div className="container-site">
+        <div className="mx-auto max-w-2xl rounded-lg border border-dashed border-cc-stone/30 bg-cc-warm p-10 text-center md:p-14">
+          <p className="font-display text-xs font-semibold uppercase tracking-poster text-cc-sky-ink">
+            Coming soon
+          </p>
+          <h2 className="heading-section mt-3 text-2xl text-cc-navy md:text-3xl">
+            {site.lockupWord} programs launching soon
+          </h2>
+          <p className="mt-4 font-body text-cc-stone">
+            We're building our first {site.lockupWord} projects now. In the meantime, see the work
+            already underway in Colorado.
+          </p>
+          {site.id !== 'co' && (
+            <a
+              href={`${SITES.co.canonicalOrigin}/projects`}
+              className="mt-6 inline-block font-display text-sm font-semibold uppercase tracking-display text-cc-sky-ink underline hover:text-cc-navy"
+            >
+              See {SITES.co.name} projects →
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )
 }
 
 export default function Programs() {
@@ -117,89 +150,95 @@ export default function Programs() {
         </div>
       </section>
 
-      {/* Browse by program area */}
-      <section id="program-areas" className="bg-cc-warm section-pad">
-        <div className="container-site">
-          <h2 className="heading-section text-2xl text-cc-navy md:text-3xl">
-            Browse by program area
-          </h2>
-          <p className="mt-2 max-w-3xl font-body text-cc-stone">
-            Program areas are the six categories we organize our work by. A project can fit into one
-            or several of them.
-          </p>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {areas.map((area) => {
-              const count = programsByArea(area.slug).length
-              const colors = areaColors(area.colorToken)
-              const AreaIcon = AREA_ICONS[area.slug]
-              return (
-                <Link
-                  key={area.slug}
-                  to={`/program-areas/${area.slug}`}
-                  className="group flex flex-col rounded-lg border border-cc-stone/15 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  {AreaIcon && (
-                    <span
-                      className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${colors.bgSoft} ${colors.text}`}
-                      aria-hidden="true"
-                    >
-                      <AreaIcon size={24} weight="duotone" />
-                    </span>
-                  )}
-                  <h3 className="font-display text-lg font-bold text-cc-navy group-hover:text-cc-sky-ink">
-                    {area.name}
-                  </h3>
-                  <p className="mt-2 flex-1 font-body text-sm text-cc-stone">{area.description}</p>
-                  <p className={`mt-3 font-display text-xs font-semibold uppercase tracking-display ${colors.text}`}>
-                    {count} {count === 1 ? 'project' : 'projects'}
-                  </p>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Filters + project grid */}
-      <section className="section-pad">
-        <div className="container-site">
-          <ProgramFilters
-            areas={areas}
-            value={filters}
-            onChange={handleChange}
-            total={programs.length}
-            visible={filtered.length}
-          />
-
-          {/* Empty state is always rendered (hidden unless there are no
-              matches) so Google Translate picks up its labels on the initial
-              pass rather than when it appears after filtering. */}
-          <div
-            className={`mt-12 rounded-lg border border-dashed border-cc-stone/30 bg-cc-warm p-10 text-center ${
-              filtered.length === 0 ? '' : 'hidden'
-            }`}
-          >
-            <p className="font-display text-lg font-semibold text-cc-navy">
-              No projects match these filters.
+      {programs.length === 0 ? (
+        <LaunchingSoon />
+      ) : (
+        <>
+        {/* Browse by program area */}
+        <section id="program-areas" className="bg-cc-warm section-pad">
+          <div className="container-site">
+            <h2 className="heading-section text-2xl text-cc-navy md:text-3xl">
+              Browse by program area
+            </h2>
+            <p className="mt-2 max-w-3xl font-body text-cc-stone">
+              Program areas are the six categories we organize our work by. A project can fit into one
+              or several of them.
             </p>
-            <button
-              type="button"
-              onClick={clearAll}
-              className="mt-4 font-display text-sm font-semibold uppercase tracking-display text-cc-sky-ink underline hover:text-cc-navy"
-            >
-              Clear filters
-            </button>
-          </div>
-          {filtered.length > 0 && (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((p) => (
-                <ProgramCard key={p.slug} program={p} />
-              ))}
+
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {areas.map((area) => {
+                const count = programsByArea(area.slug).length
+                const colors = areaColors(area.colorToken)
+                const AreaIcon = AREA_ICONS[area.slug]
+                return (
+                  <Link
+                    key={area.slug}
+                    to={`/program-areas/${area.slug}`}
+                    className="group flex flex-col rounded-lg border border-cc-stone/15 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  >
+                    {AreaIcon && (
+                      <span
+                        className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${colors.bgSoft} ${colors.text}`}
+                        aria-hidden="true"
+                      >
+                        <AreaIcon size={24} weight="duotone" />
+                      </span>
+                    )}
+                    <h3 className="font-display text-lg font-bold text-cc-navy group-hover:text-cc-sky-ink">
+                      {area.name}
+                    </h3>
+                    <p className="mt-2 flex-1 font-body text-sm text-cc-stone">{area.description}</p>
+                    <p className={`mt-3 font-display text-xs font-semibold uppercase tracking-display ${colors.text}`}>
+                      {count} {count === 1 ? 'project' : 'projects'}
+                    </p>
+                  </Link>
+                )
+              })}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+
+        {/* Filters + project grid */}
+        <section className="section-pad">
+          <div className="container-site">
+            <ProgramFilters
+              areas={areas}
+              value={filters}
+              onChange={handleChange}
+              total={programs.length}
+              visible={filtered.length}
+            />
+
+            {/* Empty state is always rendered (hidden unless there are no
+                matches) so Google Translate picks up its labels on the initial
+                pass rather than when it appears after filtering. */}
+            <div
+              className={`mt-12 rounded-lg border border-dashed border-cc-stone/30 bg-cc-warm p-10 text-center ${
+                filtered.length === 0 ? '' : 'hidden'
+              }`}
+            >
+              <p className="font-display text-lg font-semibold text-cc-navy">
+                No projects match these filters.
+              </p>
+              <button
+                type="button"
+                onClick={clearAll}
+                className="mt-4 font-display text-sm font-semibold uppercase tracking-display text-cc-sky-ink underline hover:text-cc-navy"
+              >
+                Clear filters
+              </button>
+            </div>
+            {filtered.length > 0 && (
+              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {filtered.map((p) => (
+                  <ProgramCard key={p.slug} program={p} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+        </>
+      )}
     </>
   )
 }

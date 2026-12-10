@@ -1,6 +1,8 @@
 import yaml from 'js-yaml'
 import type { Program } from './types'
 import { areaBySlug } from './areas'
+import { CURRENT_SITE } from '../site/useSite'
+import { onSite, sitesError } from '../site/content'
 
 const rawFiles = import.meta.glob('/src/content/programs/*.md', {
   eager: true,
@@ -75,6 +77,9 @@ function validateProgram(
     seen.add(slug)
   }
 
+  const siteErr = sitesError(data.sites)
+  if (siteErr) fail(filename, siteErr)
+
   if (data.heroImage && !data.heroImageAlt) {
     fail(filename, `heroImage requires heroImageAlt`)
   }
@@ -93,6 +98,7 @@ function validateProgram(
     endDate: (data.endDate as string | null) ?? null,
     featured: Boolean(data.featured),
     areas,
+    sites: data.sites as Program['sites'],
     funder: data.funder as Program['funder'],
     location: data.location as Program['location'],
     leadStaff: data.leadStaff as string[] | undefined,
@@ -125,7 +131,10 @@ const loaded: Program[] = Object.entries(rawFiles).map(([path, raw]) => {
 
 loaded.sort((a, b) => (a.startDate < b.startDate ? 1 : a.startDate > b.startDate ? -1 : 0))
 
-export const programs: Program[] = loaded
+// Everything below is scoped to the site this page load is serving
+// (CURRENT_SITE is fixed per host, so filtering once at load is equivalent to
+// filtering by useSite().id). A project on another site is simply not found.
+export const programs: Program[] = loaded.filter((p) => onSite(p, CURRENT_SITE.id))
 
 export const programBySlug: Record<string, Program> = Object.fromEntries(
   programs.map((p) => [p.slug, p])

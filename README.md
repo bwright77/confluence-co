@@ -42,6 +42,21 @@ site config in [`src/site/sites.ts`](src/site/sites.ts): name, lockup word, cont
 email, hero photo and scrims, and home copy. Components read it with `useSite()`,
 and module-level code reads `CURRENT_SITE`. `main.tsx` sets `<html data-site="co|ca">`
 before the first render, and brand colors are CSS variables in `src/index.css`.
+California's "Coast" palette overrides them under `[data-site="ca"]`.
+
+**Content scoping.** Projects (front matter) and news posts (`news.yaml`) take an
+optional `sites` list, and anything without one shows on Colorado only:
+
+```yaml
+sites: [co, ca]   # both sites
+sites: [ca]       # California only
+```
+
+`src/data/programs.ts` and `news.ts` filter to the current site, so the project
+grid, area pages, footer links, related projects, search and "The current" all
+follow the filter. A project from the other site returns "Project not found".
+Program areas (`areas.yaml`) are shared. When a site has no projects,
+`/projects` shows a "programs launching soon" panel instead of an empty grid.
 
 To preview California locally:
 
