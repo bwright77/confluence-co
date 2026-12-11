@@ -33,13 +33,14 @@ partners:
   - Adams County Stormwater Program
   - Barr Lake State Park
   - River Watch
+  - Colorado Department of Public Health and Environment
 
 targets: []
 
 cta:
   primary:
-    label: Visit the SPRAY Council site
-    href: https://sites.google.com/view/spray-projects/home
+    label: Read the 2026 plan (PDF)
+    href: /projects/spray-council/spray-watershed-plan-segment-15.pdf
   secondary:
     label: Support this program
     href: /donate?program=spray-council
@@ -48,14 +49,29 @@ heroImage: /projects/spray-council/spray-council.jpg
 heroImageAlt: SPRAY Council members gathered on the South Platte riverbank for a field session
 
 seo:
-  description: Confluence Colorado is updating and implementing the South Platte River Advisory Youth Council plan — a youth-to-youth guide to a healthier South Platte River.
+  description: Confluence Colorado is implementing the South Platte River Advisory Youth Council's 2026 plan to restore the South Platte River in Segment 15 (Adams County) and Segment 14 (Denver).
 ---
+
+## The 2026 plan
+
+In November 2026 the SPRAY Council released its updated plan, ***Our River, Our Voices, Our Future*: a plan to restore the South Platte River in Segment 15** — a nine-element watershed-based plan prepared for the Colorado Department of Public Health and Environment.
+
+[**Read the plan (PDF, 16 MB)**](/projects/spray-council/spray-watershed-plan-segment-15.pdf)
+
+It comes in two parts:
+
+- **Part A: *Discovering the River of our Dreams*** — a youth-friendly comic and summary, in which three teens find out why they can't swim in the South Platte after a rainstorm and what they can do about it.
+- **Part B: Technical report** — the watershed analysis, pollutant load reductions, proposed stormwater projects, and milestones for measuring progress.
+
+The vision is simple: a South Platte River healthy enough for year-round swimming and recreation. The plan focuses on *E. coli*, the pollutant that impairs the river for recreational use under Colorado's water quality standards, and on the stormwater projects — rain gardens, riparian restoration, and more — that keep it out of the river. Segment 15 covers the areas draining to the South Platte in Adams and Weld counties, including Adams County's Riverdale Regional Park.
+
+Wright Adventures began this work through Lincoln Hills Cares, and Vivian Cervantes stewarded it. The lead authors were **Maggie Lewis** of Wright Water Engineers and **Paul Hellmund** of El Laboratorio, with dozens of youth and professional contributors.
 
 ## Recognition
 
 In **2025**, the SPRAY Council's work — in partnership with Confluence Colorado — was recognized as a **Water Education Exemplar** by the **Colorado Watershed Assembly**, honoring the Council's youth-led, watershed-wide approach to South Platte River planning and stewardship.
 
-## The plan
+## The 2021 youth guide
 
 The South Platte River Advisory Youth (SPRAY) Council is committed to taking a watershed-wide, ecosystems perspective so the Council can learn about significant problems and create practical solutions for the South Platte River in the Denver area. The Council focuses specifically on coordinating roles for youth and community that can address the broadly distributed sources of river pollution.
 
@@ -74,7 +90,7 @@ The Council organizes youth-led work into four areas:
 
 ## What we're doing now
 
-Confluence Colorado is working with the SPRAY Council to update the plan and implement its action priorities.
+Confluence Colorado is carrying the plan into implementation — in **Segment 15 through Adams County** and in **Segment 14 in Denver** — in partnership with the youth, agencies, and organizations who built it. Follow the Council's projects on the [SPRAY Council site](https://sites.google.com/view/spray-projects/home).
 
 ## Origins
 
