@@ -53,6 +53,11 @@ const BOARD: BoardMember[] = [
     photo: '/team/david-lopez.jpg',
     bio: 'David, born in Mexico and brought to Colorado at a young age, is a passionate educator and leader. David works tirelessly to cultivate youth leaders, emphasizing the importance of education and outdoor experiences in shaping their futures.',
   },
+  {
+    name: 'Matt Holmes',
+    photo: '/team/matt-holmes.jpg',
+    bio: 'Matt is a history worker who drives justice-based reform by centering marginalized communities. A former teacher, he navigates complex institutions with a blend of historical expertise, data science, and policy advocacy, guided by environmental justice and the practice of radical inclusion to dismantle our legacy of inequality.',
+  },
 ]
 
 export default function AboutTeam() {
