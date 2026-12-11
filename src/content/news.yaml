@@ -1,3 +1,23 @@
+- id: spray-watershed-plan-2026
+  date: "2026-12-11"
+  title: "The SPRAY Council's plan to restore the South Platte in Segment 15"
+  body: |
+    The **SPRAY (South Platte River Advisory Youth) Council** has released its updated plan, ***Our River, Our Voices, Our Future*** — a plan to restore the South Platte River in Segment 15. It pairs a youth-friendly comic, *Discovering the River of our Dreams*, with a technical report prepared for the Colorado Department of Public Health and Environment.
+
+    Wright Adventures began this work through Lincoln Hills Cares, and Ms. Vivian Cervantes stewarded it. The lead authors were **Maggie Lewis** of Wright Water Engineers and **Paul Hellmund** of El Laboratorio.
+
+    Confluence Colorado aims to continue implementing the plan in **Segment 15 through Adams County** and **Segment 14 in Denver**, in partnership with the youth, agencies, and organizations who built it. Here's to free and wild rivers, fishable swimmable rivers, connected communities, and wildlife corridors.
+  image: /news/spray-watershed-plan-2026.jpg
+  imageAlt: "A page from the plan's comic: three teens find a No Swimming sign at the South Platte River, then ask a ranger why the river is unsafe after a rainstorm."
+  imageFit: contain
+  link:
+    label: Read the plan (PDF)
+    href: /projects/spray-council/spray-watershed-plan-segment-15.pdf
+  tags:
+    - watershed-restoration
+    - youth-pathways
+    - civic-engagement
+
 - id: river-sisters-congreso-south-platte-2026
   date: "2026-10-21"
   title: "Celebrating the South Platte River as a relative"
