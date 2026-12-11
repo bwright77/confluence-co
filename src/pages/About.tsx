@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import { pageTitle } from '../site/useSite'
+import { pageTitle, useSite } from '../site/useSite'
+import type { SiteId } from '../site/sites'
 const heroPhoto = '/projects/green-workforce-pathways/hero.png'
 
 const VALUES = [
@@ -29,6 +30,96 @@ const VALUES = [
   },
 ]
 
+// California shares Colorado's values; two are reworded so they don't read as
+// Denver-only. TODO(Matt): swap in California places and programs as they land.
+const CA_VALUES = VALUES.map((value) => {
+  if (value.label === 'Place-Based, River-Connected') {
+    return {
+      ...value,
+      body: 'Our model was shaped along Denver\u2019s South Platte River, and it travels as a way of working, not a template. In California, our programs are shaped by the specific land, water, communities, and histories of the places we work \u2014 not by generic models imported from elsewhere, including from Colorado.',
+    }
+  }
+  if (value.label === 'Youth as Leaders') {
+    return {
+      ...value,
+      body: 'We don\u2019t just serve youth \u2014 we educate, empower, and employ them. In Colorado, our SPRAY Council, urban farm crews, and Pathways programs treat young people as decision-makers and stewards, and California starts from the same premise. The next generation of conservation and community leaders is already here.',
+    }
+  }
+  return value
+})
+
+const CHAPTERS = [
+  {
+    period: '2009–2018',
+    org: 'Groundwork Colorado — Green Team',
+    body: 'Shane built the Green Team program: paid crews of young environmentalists improving Denver\'s urban environment. He raised over $3 million to build Groundwork Colorado\'s Youth, Food, Water, and Natural Resource programs — expanding into watershed planning and restoration along Bear Creek and the South Platte River. The model that emerged was simple and enduring: youth as paid staff, not volunteers; environmental justice as the lens; relationship with land and community as the outcome. One of his proudest accomplishments from this era was developing a new generation of conservation leaders, many of whom had never previously had a relationship with the natural world.',
+  },
+  {
+    period: '2018–2022',
+    org: 'Lincoln Hills Cares — Career Pathways',
+    body: 'Through Wright Adventures, Shane secured over $700,000/yr to build the Career Pathways program for Lincoln Hills Cares, expanding the model to include the SPRAY Council (South Platte River Advisory Youth), urban agriculture through Mo\'Betta Greens Marketplace, and connections to Lincoln Hills\' legacy of Black outdoor recreation in Colorado. The Pathways program grew to employ over 50 youth per year.',
+  },
+  {
+    period: '2022–Present',
+    org: 'Confluence Colorado',
+    body: 'Founded as an independent 501(c)(3), Confluence Colorado brings the full model under one roof: six program areas spanning youth pathways, watershed restoration, natural resource conservation, outdoor recreation, civic engagement, and public health/urban agriculture — rooted in Denver, connected by river corridors, and driven by the belief that people protect what they love.',
+  },
+]
+
+interface AboutCopy {
+  heading: string
+  mission: string
+  vision: string
+  theory: string
+  storyHeading: string
+  storyLede: string | null
+  chapters: typeof CHAPTERS
+  values: typeof VALUES
+  legal: string
+}
+
+const COPY: Record<SiteId, AboutCopy> = {
+  co: {
+    heading: 'The Confluence of People and Place',
+    mission:
+      'Confluence Colorado connects people to place through community-based conservation, youth development, and environmental restoration in Denver and across the river corridors of the Southwestern United States.',
+    vision:
+      'A Colorado where every young person has a relationship with the land and water that sustains their community — and the skills, agency, and opportunity to steward it.',
+    theory:
+      'Confluence Colorado builds those relationships — through youth employment, watershed restoration, urban agriculture, outdoor experiences, and community engagement — so that the communities most affected by environmental injustice become the leaders of environmental stewardship.',
+    storyHeading: '17 Years in the Making',
+    storyLede: null,
+    chapters: CHAPTERS,
+    values: VALUES,
+    legal:
+      'Confluence Colorado is a registered 501(c)(3) nonprofit organization. EIN 88-1757678. Your donation may be tax-deductible to the full extent permitted by law.',
+  },
+  ca: {
+    heading: 'Rooted in Colorado, Growing in California',
+    mission:
+      'Confluence California connects people to place through community-based conservation, youth development, and environmental restoration, carrying a model proven over 17 years in Colorado to the communities, coast, and watersheds of California.',
+    vision:
+      'A California where every young person has a relationship with the land and water that sustains their community — and the skills, agency, and opportunity to steward it.',
+    theory:
+      'Confluence California builds those relationships the way Confluence Colorado has in Denver — through youth employment, restoration, outdoor experiences, and community engagement — so that the communities most affected by environmental injustice become the leaders of environmental stewardship.',
+    storyHeading: 'From the South Platte to the Pacific',
+    storyLede:
+      'Confluence California is a program of Confluence Colorado. Its roots run back 17 years, to paid youth crews on the banks of Denver\u2019s South Platte River. Rivers don\u2019t stop at state lines, and neither does the work.',
+    chapters: [
+      ...CHAPTERS,
+      {
+        // TODO(Matt): add where in California, the first programs and partners.
+        period: '2026–Present',
+        org: 'Confluence California',
+        body: 'Confluence Colorado grows west. Confluence California brings the same model to California under the same 501(c)(3), board, and values: youth as paid staff, environmental justice as the lens, and relationships with land, water, and community as the outcome. It starts the way every Confluence program has — by showing up, listening, and building trust with the young people and communities who call these places home.',
+      },
+    ],
+    values: CA_VALUES,
+    legal:
+      'Confluence California is a program of Confluence Colorado, a registered 501(c)(3) nonprofit organization. EIN 88-1757678. Your donation may be tax-deductible to the full extent permitted by law.',
+  },
+}
+
 export default function About() {
   useEffect(() => {
     document.title = pageTitle('About')
@@ -36,6 +127,7 @@ export default function About() {
   const [valuesRef, valuesInView] = useInView<HTMLDivElement>({ threshold: 0.05 })
   const [tocRef, tocInView] = useInView<HTMLDivElement>({ threshold: 0.05 })
   const reduced = useReducedMotion()
+  const copy = COPY[useSite().id]
 
   return (
     <>
@@ -62,7 +154,7 @@ export default function About() {
             About Us
           </p>
           <h1 className="heading-display text-4xl md:text-5xl lg:text-6xl text-white max-w-3xl mb-6">
-            The Confluence of People and Place
+            {copy.heading}
           </h1>
           <p className="font-accent italic text-white/70 text-xl md:text-2xl max-w-2xl leading-relaxed">
             "We move at the speed of relationship."
@@ -79,9 +171,7 @@ export default function About() {
                 Our Mission
               </p>
               <p className="font-body text-cc-navy text-lg md:text-xl leading-relaxed">
-                Confluence Colorado connects people to place through community-based conservation,
-                youth development, and environmental restoration in Denver and across the river
-                corridors of the Southwestern United States.
+                {copy.mission}
               </p>
             </div>
             <div>
@@ -89,8 +179,7 @@ export default function About() {
                 Our Vision
               </p>
               <p className="font-body text-cc-navy text-lg md:text-xl leading-relaxed">
-                A Colorado where every young person has a relationship with the land and water that
-                sustains their community — and the skills, agency, and opportunity to steward it.
+                {copy.vision}
               </p>
             </div>
           </div>
@@ -116,10 +205,7 @@ export default function About() {
                 People protect what they love. To love a place, you must have a relationship with it.
               </p>
               <p className="font-body text-white/70 text-base md:text-lg leading-relaxed">
-                Confluence Colorado builds those relationships — through youth employment, watershed
-                restoration, urban agriculture, outdoor experiences, and community engagement — so that
-                the communities most affected by environmental injustice become the leaders of
-                environmental stewardship.
+                {copy.theory}
               </p>
             </motion.blockquote>
           </div>
@@ -137,31 +223,20 @@ export default function About() {
               id="story-heading"
               className="heading-display text-3xl md:text-4xl text-cc-navy max-w-2xl mx-auto"
             >
-              17 Years in the Making
+              {copy.storyHeading}
             </h2>
+            {copy.storyLede && (
+              <p className="font-body text-cc-stone text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+                {copy.storyLede}
+              </p>
+            )}
           </div>
 
           <div className="relative max-w-3xl mx-auto">
             {/* Vertical timeline line */}
             <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-cc-sky/30" aria-hidden="true" />
 
-            {[
-              {
-                period: '2009–2018',
-                org: 'Groundwork Colorado — Green Team',
-                body: 'Shane built the Green Team program: paid crews of young environmentalists improving Denver\'s urban environment. He raised over $3 million to build Groundwork Colorado\'s Youth, Food, Water, and Natural Resource programs — expanding into watershed planning and restoration along Bear Creek and the South Platte River. The model that emerged was simple and enduring: youth as paid staff, not volunteers; environmental justice as the lens; relationship with land and community as the outcome. One of his proudest accomplishments from this era was developing a new generation of conservation leaders, many of whom had never previously had a relationship with the natural world.',
-              },
-              {
-                period: '2018–2022',
-                org: 'Lincoln Hills Cares — Career Pathways',
-                body: 'Through Wright Adventures, Shane secured over $700,000/yr to build the Career Pathways program for Lincoln Hills Cares, expanding the model to include the SPRAY Council (South Platte River Advisory Youth), urban agriculture through Mo\'Betta Greens Marketplace, and connections to Lincoln Hills\' legacy of Black outdoor recreation in Colorado. The Pathways program grew to employ over 50 youth per year.',
-              },
-              {
-                period: '2022–Present',
-                org: 'Confluence Colorado',
-                body: 'Founded as an independent 501(c)(3), Confluence Colorado brings the full model under one roof: six program areas spanning youth pathways, watershed restoration, natural resource conservation, outdoor recreation, civic engagement, and public health/urban agriculture — rooted in Denver, connected by river corridors, and driven by the belief that people protect what they love.',
-              },
-            ].map((chapter) => (
+            {copy.chapters.map((chapter) => (
               <div key={chapter.period} className="relative pl-12 md:pl-16 pb-12 last:pb-0">
                 {/* Timeline dot */}
                 <div className="absolute left-2 md:left-4 top-1.5 w-4 h-4 rounded-full bg-cc-sky border-2 border-white shadow-sm" aria-hidden="true" />
@@ -199,7 +274,7 @@ export default function About() {
             ref={valuesRef}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            {VALUES.map((value, i) => (
+            {copy.values.map((value, i) => (
               <motion.div
                 key={value.label}
                 initial={reduced ? undefined : { opacity: 0, y: 24 }}
@@ -238,8 +313,7 @@ export default function About() {
               Transparency &amp; Trust
             </h2>
             <p className="font-body text-white/60 text-base leading-relaxed mb-4">
-              Confluence Colorado is a registered 501(c)(3) nonprofit organization. EIN 88-1757678.
-              Your donation may be tax-deductible to the full extent permitted by law.
+              {copy.legal}
             </p>
             <p className="font-body text-white/60 text-sm leading-relaxed mb-8">
               Our programs are built in partnership with Wright Adventures, a consulting practice
