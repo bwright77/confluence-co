@@ -36,7 +36,7 @@ const CA_VALUES = VALUES.map((value) => {
   if (value.label === 'Place-Based, River-Connected') {
     return {
       ...value,
-      body: 'Our model was shaped along Denver\u2019s South Platte River, and it travels as a way of working, not a template. In California, our programs are shaped by the specific land, water, communities, and histories of the places we work \u2014 not by generic models imported from elsewhere, including from Colorado.',
+      body: 'Our model was shaped along Denver\u2019s South Platte River, and it travels as a way of working, not a template. In Northern California and the Bay Area, our programs are shaped by the specific land, water, communities, and histories of the places we work \u2014 not by generic models imported from elsewhere, including from Colorado.',
     }
   }
   if (value.label === 'Youth as Leaders') {
@@ -97,7 +97,7 @@ const COPY: Record<SiteId, AboutCopy> = {
   ca: {
     heading: 'Rooted in Colorado, Growing in California',
     mission:
-      'Confluence California connects people to place through community-based conservation, youth development, and environmental restoration, carrying a model proven over 17 years in Colorado to the communities, coast, and watersheds of California.',
+      'Confluence California connects people to place through community-based conservation, youth development, and environmental restoration, carrying a model proven over 17 years in Colorado to the communities and watersheds of Northern California and the Bay Area.',
     vision:
       'A California where every young person has a relationship with the land and water that sustains their community — and the skills, agency, and opportunity to steward it.',
     theory:
@@ -108,10 +108,10 @@ const COPY: Record<SiteId, AboutCopy> = {
     chapters: [
       ...CHAPTERS,
       {
-        // TODO(Matt): add where in California, the first programs and partners.
+        // TODO(Matt): add the first programs and partners.
         period: '2026–Present',
         org: 'Confluence California',
-        body: 'Confluence Colorado grows west. Confluence California brings the same model to California under the same 501(c)(3), board, and values: youth as paid staff, environmental justice as the lens, and relationships with land, water, and community as the outcome. It starts the way every Confluence program has — by showing up, listening, and building trust with the young people and communities who call these places home.',
+        body: 'Confluence Colorado grows west. Confluence California brings the same model to Northern California and the Bay Area under the same 501(c)(3), board, and values: youth as paid staff, environmental justice as the lens, and relationships with land, water, and community as the outcome. It starts the way every Confluence program has — by showing up, listening, and building trust with the young people and communities who call these places home. Some of that work may also follow the Colorado River, the river that connects our home mountains to California.',
       },
     ],
     values: CA_VALUES,
